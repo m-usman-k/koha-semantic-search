@@ -1,0 +1,14 @@
+.env
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/cisi/
+models/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+results/ai_events.jsonl
