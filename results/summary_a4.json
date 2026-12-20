@@ -1,0 +1,253 @@
+{
+  "versions": {
+    "V0": {
+      "runs": {
+        "1": {
+          "passed": 28,
+          "total": 36,
+          "pct": 77.78
+        }
+      },
+      "by_category_run1": {
+        "common": {
+          "passed": 13,
+          "total": 18,
+          "pct": 72.22
+        },
+        "rare": {
+          "passed": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "difficult": {
+          "passed": 3,
+          "total": 6,
+          "pct": 50.0
+        }
+      },
+      "precision_at_5_ontopic": 0.1543,
+      "mrr_at_5_ontopic": 0.6867,
+      "consistency_3_runs": "36/36 (100.0%)",
+      "fallback_count_run1": 0,
+      "median_ms_run1": 5.31,
+      "max_ms_run1": 17.53
+    },
+    "V1": {
+      "runs": {
+        "1": {
+          "passed": 29,
+          "total": 36,
+          "pct": 80.56
+        },
+        "2": {
+          "passed": 29,
+          "total": 36,
+          "pct": 80.56
+        },
+        "3": {
+          "passed": 29,
+          "total": 36,
+          "pct": 80.56
+        }
+      },
+      "by_category_run1": {
+        "common": {
+          "passed": 13,
+          "total": 18,
+          "pct": 72.22
+        },
+        "rare": {
+          "passed": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "difficult": {
+          "passed": 4,
+          "total": 6,
+          "pct": 66.67
+        }
+      },
+      "precision_at_5_ontopic": 0.16,
+      "mrr_at_5_ontopic": 0.7262,
+      "consistency_3_runs": "36/36 (100.0%)",
+      "fallback_count_run1": 3,
+      "median_ms_run1": 20.51,
+      "max_ms_run1": 49.31
+    },
+    "V2": {
+      "runs": {
+        "1": {
+          "passed": 30,
+          "total": 36,
+          "pct": 83.33
+        },
+        "2": {
+          "passed": 30,
+          "total": 36,
+          "pct": 83.33
+        },
+        "3": {
+          "passed": 30,
+          "total": 36,
+          "pct": 83.33
+        }
+      },
+      "by_category_run1": {
+        "common": {
+          "passed": 14,
+          "total": 18,
+          "pct": 77.78
+        },
+        "rare": {
+          "passed": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "difficult": {
+          "passed": 4,
+          "total": 6,
+          "pct": 66.67
+        }
+      },
+      "precision_at_5_ontopic": 0.1657,
+      "mrr_at_5_ontopic": 0.7929,
+      "consistency_3_runs": "36/36 (100.0%)",
+      "fallback_count_run1": 3,
+      "median_ms_run1": 24.61,
+      "max_ms_run1": 50.38
+    }
+  },
+  "comparisons": {
+    "V2_vs_V0": {
+      "V2_pass_base_pass": 28,
+      "V2_pass_base_fail": 2,
+      "V2_fail_base_pass": 0,
+      "V2_fail_base_fail": 6
+    },
+    "V2_vs_V1": {
+      "V2_pass_base_pass": 29,
+      "V2_pass_base_fail": 1,
+      "V2_fail_base_pass": 0,
+      "V2_fail_base_fail": 6
+    }
+  },
+  "case_lists": {
+    "V2_passed_V0_failed": [
+      {
+        "id": "A4-16",
+        "category": "common",
+        "subtype": "known_item",
+        "query": "Information Science: What Is It?",
+        "V0": "FAIL",
+        "V1": "PASS",
+        "V2": "PASS",
+        "V0_top5": "469;599;1142;456;85",
+        "V1_top5": "60;469;599;85;537",
+        "V2_top5": "60;469;599;85;537",
+        "relevant": "60",
+        "V2_conf": 0.8044
+      },
+      {
+        "id": "A4-33",
+        "category": "difficult",
+        "subtype": "negation_constraint",
+        "query": "training librarians without focusing only on mechanical how-to-do-it abstracting steps",
+        "V0": "FAIL",
+        "V1": "PASS",
+        "V2": "PASS",
+        "V0_top5": "1423;677;1450;927;1358",
+        "V1_top5": "1423;1450;6;896;1317",
+        "V2_top5": "1423;1450;1317;6;22",
+        "relevant": "6",
+        "V2_conf": 0.611
+      }
+    ],
+    "V0_passed_V2_failed": [],
+    "both_failed": [
+      {
+        "id": "A4-02",
+        "category": "common",
+        "subtype": "conceptual_mismatch",
+        "query": "teaching library students how to write document summaries beyond basic rules",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "14;712;1412;315;857",
+        "V1_top5": "14;712;657;265;556",
+        "V2_top5": "14;712;657;556;857",
+        "relevant": "6",
+        "V2_conf": 0.4774
+      },
+      {
+        "id": "A4-04",
+        "category": "common",
+        "subtype": "conceptual_mismatch",
+        "query": "how engineers and scientists share technical knowledge inside research labs",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "241;1321;1408;642;1099",
+        "V1_top5": "241;1321;1408;1099;311",
+        "V2_top5": "241;1321;1408;1099;311",
+        "relevant": "15",
+        "V2_conf": 0.5585
+      },
+      {
+        "id": "A4-07",
+        "category": "common",
+        "subtype": "conceptual_mismatch",
+        "query": "why people disagree when judging whether a search result matches a query",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "487;1327;1402;259;523",
+        "V1_top5": "487;70;259;956;84",
+        "V2_top5": "487;1327;259;70;523",
+        "relevant": "42;43;58",
+        "V2_conf": 0.4957
+      },
+      {
+        "id": "A4-09",
+        "category": "common",
+        "subtype": "conceptual_mismatch",
+        "query": "building controlled vocabulary lists for computerized text retrieval",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "30;1448;619;1381;608",
+        "V1_top5": "30;1448;619;1381;608",
+        "V2_top5": "30;1448;619;1381;608",
+        "relevant": "501;504",
+        "V2_conf": 0.767
+      },
+      {
+        "id": "A4-31",
+        "category": "difficult",
+        "subtype": "misspelled_title",
+        "query": "Acquisiton of Librray Materals",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "",
+        "V1_top5": "",
+        "V2_top5": "",
+        "relevant": "11",
+        "V2_conf": 0.2883
+      },
+      {
+        "id": "A4-32",
+        "category": "difficult",
+        "subtype": "misspelled_title",
+        "query": "Selectve Disseminaton of Informaton",
+        "V0": "FAIL",
+        "V1": "FAIL",
+        "V2": "FAIL",
+        "V0_top5": "",
+        "V1_top5": "1169;1101;1190;540;585",
+        "V2_top5": "1169;1101;1190;540;585",
+        "relevant": "18",
+        "V2_conf": 0.6383
+      }
+    ]
+  }
+}

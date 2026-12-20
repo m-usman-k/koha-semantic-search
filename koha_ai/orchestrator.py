@@ -79,11 +79,20 @@ class SearchOrchestrator:
 
         confident = rules.is_confident(ai.confidence, self.s.confidence_threshold)
         out.status = "hybrid" if confident else "low_confidence"
-        ranked = (
-            rules.merge(lexical, ai.hits, self.s.semantic_weight)
-            if confident
-            else lexical
-        )
+        if not confident:
+            ranked = lexical
+        elif self.s.merge_mode == "v1":
+            ranked = rules.merge(lexical, ai.hits, self.s.semantic_weight)
+        else:
+            titles = self.catalog.get_titles([bib for bib, _ in lexical])
+            ranked = rules.merge_v2(
+                lexical,
+                ai.hits,
+                self.s.semantic_weight,
+                titles_by_id=titles,
+                query=query,
+                lead_ratio_threshold=self.s.lead_ratio_threshold,
+            )
         self._finish(out, ranked, dict(ai.hits), limit, {n for n, _ in lexical})
 
         review_status = "pending" if not confident else "none"

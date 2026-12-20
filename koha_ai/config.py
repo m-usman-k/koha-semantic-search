@@ -22,6 +22,8 @@ class Settings:
     semantic_weight: float = 0.50
     confidence_threshold: float = 0.39
     semantic_enabled: bool = True
+    merge_mode: str = "v2"
+    lead_ratio_threshold: float = 1.35
 
     @classmethod
     def from_env(cls) -> "Settings":

@@ -108,6 +108,68 @@ def merge(
     return combined
 
 
+def normalize_title(text: str) -> str:
+    """Lowercase and strip punctuation for deterministic exact-title comparison."""
+    cleaned = re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    return re.sub(r"\s+", " ", cleaned)
+
+
+def merge_v2(
+    lexical: list[tuple[int, float]],
+    semantic: list[tuple[int, float]],
+    semantic_weight: float = 0.50,
+    titles_by_id: dict[int, str] | None = None,
+    query: str = "",
+    lead_ratio_threshold: float = 1.35,
+) -> list[tuple[int, float]]:
+    """V2 Title-Protected & Lead-Guarded Adaptive Hybrid Merge."""
+    if not isinstance(query, str):
+        raise ValidationError("query must be a string.")
+    if float(lead_ratio_threshold) <= 1.0:
+        raise ValidationError("lead_ratio_threshold must be greater than 1.0.")
+
+    max_lex = max((s for _, s in lexical), default=0.0)
+    lex_map = {
+        bib: (score / max_lex if max_lex > 0 else 0.0)
+        for bib, score in lexical
+    }
+    # Confidence-scaled semantic scores (preserve raw cosine similarity in [0, 1])
+    sem_map = {bib: max(0.0, float(score)) for bib, score in semantic}
+
+    # Protected keyword lead: lower semantic weight when BM25 #1 clearly leads #2
+    w_eff = float(semantic_weight)
+    if len(lexical) == 1 and lexical[0][1] > 0:
+        w_eff = min(w_eff, 0.20)
+    elif len(lexical) >= 2:
+        top1, top2 = lexical[0][1], lexical[1][1]
+        lead_ratio = (top1 / top2) if top2 > 0 else float("inf")
+        if lead_ratio >= float(lead_ratio_threshold):
+            w_eff = min(w_eff, 0.20)
+
+    # Exact-title protection
+    norm_q = normalize_title(query)
+    q_words = norm_q.split()
+    exact_title_ids: set[int] = set()
+    if titles_by_id and norm_q:
+        for bib in lex_map:
+            t_norm = normalize_title(titles_by_id.get(bib, ""))
+            if not t_norm:
+                continue
+            if t_norm == norm_q or (len(q_words) >= 3 and norm_q in t_norm):
+                exact_title_ids.add(bib)
+
+    all_ids = set(lex_map) | set(sem_map)
+    combined: list[tuple[int, float]] = []
+    for bib in all_ids:
+        base_score = (1.0 - w_eff) * lex_map.get(bib, 0.0) + w_eff * sem_map.get(bib, 0.0)
+        if bib in exact_title_ids:
+            base_score += 2.0
+        combined.append((bib, base_score))
+
+    combined.sort(key=lambda item: (-round(item[1], 12), item[0]))
+    return combined
+
+
 def availability(items: list[dict]) -> dict[str, int]:
     """Deterministic item availability summary (never touched by AI)."""
     total = len(items)

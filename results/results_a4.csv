@@ -1,0 +1,253 @@
+test_case_id,category,subtype,query,version,run_number,top5_ids,relevant_ids,pass_fail,precision_at_5,mrr_at_5,confidence,fallback_used,response_time_ms
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V0,1,1;282;257;20;354,1;16,PASS,0.2,1.0,,NA,6.76
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V0,1,14;712;1412;315;857,6,FAIL,0.0,0.0,,NA,7.71
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V0,1,7;1211;1212;350;948,7,PASS,0.2,1.0,,NA,7.53
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V0,1,241;1321;1408;642;1099,15,FAIL,0.0,0.0,,NA,6.2
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V0,1,252;287;49;572;136,18;49;507,PASS,0.2,0.3333,,NA,6.59
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V0,1,23;429;816;1425;926,23,PASS,0.2,1.0,,NA,6.29
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V0,1,487;1327;1402;259;523,42;43;58,FAIL,0.0,0.0,,NA,5.05
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V0,1,959;397;680;46;280,46,PASS,0.2,0.25,,NA,4.47
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V0,1,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,,NA,5.35
+A4-10,common,known_item,Use Made of Technical Libraries,V0,1,2;977;1404;37;433,2,PASS,0.2,1.0,,NA,6.45
+A4-11,common,known_item,The Acquisition of Library Materials,V0,1,11;1052;12;352;651,11,PASS,0.2,1.0,,NA,5.32
+A4-12,common,known_item,Selective Dissemination of Information,V0,1,121;1298;870;866;18,18,PASS,0.2,0.2,,NA,5.99
+A4-13,common,known_item,Indexing and Abstracting by Association,V0,1,26;162;566;776;701,26,PASS,0.2,1.0,,NA,4.42
+A4-14,common,known_item,An Experiment in Automatic Indexing,V0,1,1144;499;830;51;531,51,PASS,0.2,0.25,,NA,4.73
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V0,1,56;834;997;848;880,56,PASS,0.2,1.0,,NA,5.98
+A4-16,common,known_item,Information Science: What Is It?,V0,1,469;599;1142;456;85,60,FAIL,0.0,0.0,,NA,6.0
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V0,1,502;1404;1263;1247;137,502,PASS,0.2,1.0,,NA,6.7
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V0,1,509;448;566;1259;817,509,PASS,0.2,1.0,,NA,6.53
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V0,1,27;67;309;249;984,27,PASS,0.2,1.0,,NA,7.5
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V0,1,521;511;442;329;836,521,PASS,0.2,1.0,,NA,8.09
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V0,1,515;1040;428;415;1039,515,PASS,0.2,1.0,,NA,17.53
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V0,1,514;609;814;579;1235,514,PASS,0.2,1.0,,NA,5.3
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V0,1,529;734;534;511;1364,529,PASS,0.2,1.0,,NA,4.71
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V0,1,50;473;632;39;485,50,PASS,0.2,1.0,,NA,5.99
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V0,1,55;751;1085;1086;81,55,PASS,0.2,1.0,,NA,4.95
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V0,1,20;353;1286;171;1417,20,PASS,0.2,1.0,,NA,3.64
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V0,1,48;110;106;1340;804,48,PASS,0.2,1.0,,NA,2.46
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V0,1,528;252;1404;484;773,528,PASS,0.2,1.0,,NA,4.04
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V0,1,518;575;630;451;579,518,PASS,0.2,1.0,,NA,3.92
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V0,1,520;741;733;727;740,520,PASS,0.2,1.0,,NA,3.49
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V0,1,,11,FAIL,0.0,0.0,,NA,0.63
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V0,1,,18,FAIL,0.0,0.0,,NA,0.62
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V0,1,1423;677;1450;927;1358,6,FAIL,0.0,0.0,,NA,5.07
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V0,1,55;759;751;778;81,55,PASS,0.2,1.0,,NA,4.74
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V0,1,3;1172;94;665;124,3,PASS,0.2,1.0,,NA,3.79
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V0,1,,,PASS,0.0,0.0,,NA,0.6
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V1,1,1;1074;354;282;257,1;16,PASS,0.2,1.0,0.4873,No,27.24
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V1,1,14;712;657;265;556,6,FAIL,0.0,0.0,0.4774,No,21.03
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V1,1,7;1211;1212;948;1400,7,PASS,0.2,1.0,0.7807,No,27.34
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V1,1,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,19.81
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V1,1,49;676;252;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,21.05
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V1,1,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,23.2
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V1,1,487;70;259;956;84,42;43;58,FAIL,0.0,0.0,0.4957,No,19.6
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V1,1,959;46;280;926;36,46,PASS,0.2,0.5,0.5906,No,20.93
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V1,1,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,22.15
+A4-10,common,known_item,Use Made of Technical Libraries,V1,1,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,20.66
+A4-11,common,known_item,The Acquisition of Library Materials,V1,1,1052;352;12;651;1021,11,FAIL,0.0,0.0,0.6974,No,18.19
+A4-12,common,known_item,Selective Dissemination of Information,V1,1,121;1298;870;18;49,18,PASS,0.2,0.25,0.6202,No,19.31
+A4-13,common,known_item,Indexing and Abstracting by Association,V1,1,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,21.89
+A4-14,common,known_item,An Experiment in Automatic Indexing,V1,1,1144;830;51;499;489,51,PASS,0.2,0.3333,0.7964,No,19.44
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V1,1,56;848;922;834;886,56,PASS,0.2,1.0,0.8645,No,21.54
+A4-16,common,known_item,Information Science: What Is It?,V1,1,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,17.98
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V1,1,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,20.35
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V1,1,509;448;566;485;483,509,PASS,0.2,1.0,0.8281,No,24.74
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V1,1,27;67;822;497;490,27,PASS,0.2,1.0,0.7922,No,20.82
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V1,1,521;511;442;836;329,521,PASS,0.2,1.0,0.7434,No,21.3
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V1,1,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,26.77
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V1,1,514;650;1280;814;579,514,PASS,0.2,1.0,0.7943,No,25.5
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V1,1,529;534;734;511;1078,529,PASS,0.2,1.0,0.7677,No,20.95
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V1,1,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,23.74
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V1,1,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,18.76
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V1,1,20;353;17;413;951,20,PASS,0.2,1.0,0.7946,No,17.42
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V1,1,48;106;110;804;47,48,PASS,0.2,1.0,0.812,No,18.22
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V1,1,528;593;124;451;606,528,PASS,0.2,1.0,0.5627,No,17.55
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V1,1,518;575;579;606;451,518,PASS,0.2,1.0,0.8538,No,16.09
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V1,1,520;741;726;740;727,520,PASS,0.2,1.0,0.7059,No,18.84
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V1,1,,11,FAIL,0.0,0.0,0.2883,Yes,13.29
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V1,1,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,16.76
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V1,1,1423;1450;6;896;1317,6,PASS,0.2,0.3333,0.611,No,49.31
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V1,1,55;778;765;751;759,55,PASS,0.2,1.0,0.6906,No,20.16
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V1,1,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,16.0
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V1,1,,,PASS,0.0,0.0,0.1515,Yes,14.18
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V1,2,1;1074;354;282;257,1;16,PASS,0.2,1.0,0.4873,No,18.77
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V1,2,14;712;657;265;556,6,FAIL,0.0,0.0,0.4774,No,19.7
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V1,2,7;1211;1212;948;1400,7,PASS,0.2,1.0,0.7807,No,22.47
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V1,2,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,24.24
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V1,2,49;676;252;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,24.28
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V1,2,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,18.63
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V1,2,487;70;259;956;84,42;43;58,FAIL,0.0,0.0,0.4957,No,19.6
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V1,2,959;46;280;926;36,46,PASS,0.2,0.5,0.5906,No,21.0
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V1,2,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,20.42
+A4-10,common,known_item,Use Made of Technical Libraries,V1,2,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,23.38
+A4-11,common,known_item,The Acquisition of Library Materials,V1,2,1052;352;12;651;1021,11,FAIL,0.0,0.0,0.6974,No,16.73
+A4-12,common,known_item,Selective Dissemination of Information,V1,2,121;1298;870;18;49,18,PASS,0.2,0.25,0.6202,No,18.16
+A4-13,common,known_item,Indexing and Abstracting by Association,V1,2,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,18.1
+A4-14,common,known_item,An Experiment in Automatic Indexing,V1,2,1144;830;51;499;489,51,PASS,0.2,0.3333,0.7964,No,17.72
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V1,2,56;848;922;834;886,56,PASS,0.2,1.0,0.8645,No,20.47
+A4-16,common,known_item,Information Science: What Is It?,V1,2,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,18.6
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V1,2,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,22.26
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V1,2,509;448;566;485;483,509,PASS,0.2,1.0,0.8281,No,21.06
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V1,2,27;67;822;497;490,27,PASS,0.2,1.0,0.7922,No,20.75
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V1,2,521;511;442;836;329,521,PASS,0.2,1.0,0.7434,No,21.09
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V1,2,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,23.39
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V1,2,514;650;1280;814;579,514,PASS,0.2,1.0,0.7943,No,22.57
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V1,2,529;534;734;511;1078,529,PASS,0.2,1.0,0.7677,No,23.01
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V1,2,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,22.2
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V1,2,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,21.18
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V1,2,20;353;17;413;951,20,PASS,0.2,1.0,0.7946,No,17.97
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V1,2,48;106;110;804;47,48,PASS,0.2,1.0,0.812,No,19.17
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V1,2,528;593;124;451;606,528,PASS,0.2,1.0,0.5627,No,17.83
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V1,2,518;575;579;606;451,518,PASS,0.2,1.0,0.8538,No,17.35
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V1,2,520;741;726;740;727,520,PASS,0.2,1.0,0.7059,No,17.19
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V1,2,,11,FAIL,0.0,0.0,0.2883,Yes,16.25
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V1,2,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,18.18
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V1,2,1423;1450;6;896;1317,6,PASS,0.2,0.3333,0.611,No,21.28
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V1,2,55;778;765;751;759,55,PASS,0.2,1.0,0.6906,No,19.07
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V1,2,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,15.9
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V1,2,,,PASS,0.0,0.0,0.1515,Yes,16.02
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V1,3,1;1074;354;282;257,1;16,PASS,0.2,1.0,0.4873,No,18.81
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V1,3,14;712;657;265;556,6,FAIL,0.0,0.0,0.4774,No,20.2
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V1,3,7;1211;1212;948;1400,7,PASS,0.2,1.0,0.7807,No,21.21
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V1,3,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,24.82
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V1,3,49;676;252;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,22.17
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V1,3,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,18.78
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V1,3,487;70;259;956;84,42;43;58,FAIL,0.0,0.0,0.4957,No,19.63
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V1,3,959;46;280;926;36,46,PASS,0.2,0.5,0.5906,No,23.24
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V1,3,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,19.17
+A4-10,common,known_item,Use Made of Technical Libraries,V1,3,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,19.14
+A4-11,common,known_item,The Acquisition of Library Materials,V1,3,1052;352;12;651;1021,11,FAIL,0.0,0.0,0.6974,No,19.06
+A4-12,common,known_item,Selective Dissemination of Information,V1,3,121;1298;870;18;49,18,PASS,0.2,0.25,0.6202,No,22.62
+A4-13,common,known_item,Indexing and Abstracting by Association,V1,3,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,18.73
+A4-14,common,known_item,An Experiment in Automatic Indexing,V1,3,1144;830;51;499;489,51,PASS,0.2,0.3333,0.7964,No,15.76
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V1,3,56;848;922;834;886,56,PASS,0.2,1.0,0.8645,No,22.83
+A4-16,common,known_item,Information Science: What Is It?,V1,3,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,21.4
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V1,3,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,17.82
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V1,3,509;448;566;485;483,509,PASS,0.2,1.0,0.8281,No,19.33
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V1,3,27;67;822;497;490,27,PASS,0.2,1.0,0.7922,No,22.19
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V1,3,521;511;442;836;329,521,PASS,0.2,1.0,0.7434,No,23.18
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V1,3,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,27.7
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V1,3,514;650;1280;814;579,514,PASS,0.2,1.0,0.7943,No,23.34
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V1,3,529;534;734;511;1078,529,PASS,0.2,1.0,0.7677,No,20.31
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V1,3,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,20.05
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V1,3,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,19.58
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V1,3,20;353;17;413;951,20,PASS,0.2,1.0,0.7946,No,20.5
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V1,3,48;106;110;804;47,48,PASS,0.2,1.0,0.812,No,22.75
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V1,3,528;593;124;451;606,528,PASS,0.2,1.0,0.5627,No,17.48
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V1,3,518;575;579;606;451,518,PASS,0.2,1.0,0.8538,No,16.07
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V1,3,520;741;726;740;727,520,PASS,0.2,1.0,0.7059,No,19.44
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V1,3,,11,FAIL,0.0,0.0,0.2883,Yes,13.75
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V1,3,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,13.97
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V1,3,1423;1450;6;896;1317,6,PASS,0.2,0.3333,0.611,No,22.36
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V1,3,55;778;765;751;759,55,PASS,0.2,1.0,0.6906,No,20.71
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V1,3,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,18.03
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V1,3,,,PASS,0.0,0.0,0.1515,Yes,17.4
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V2,1,1;282;1074;354;257,1;16,PASS,0.2,1.0,0.4873,No,29.5
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V2,1,14;712;657;556;857,6,FAIL,0.0,0.0,0.4774,No,27.13
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V2,1,7;1211;1212;948;1052,7,PASS,0.2,1.0,0.7807,No,27.1
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V2,1,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,20.38
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V2,1,49;252;676;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,25.8
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V2,1,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,26.04
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V2,1,487;1327;259;70;523,42;43;58,FAIL,0.0,0.0,0.4957,No,24.71
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V2,1,959;46;280;36;926,46,PASS,0.2,0.5,0.5906,No,22.19
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V2,1,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,25.96
+A4-10,common,known_item,Use Made of Technical Libraries,V2,1,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,50.38
+A4-11,common,known_item,The Acquisition of Library Materials,V2,1,11;1052;352;12;651,11,PASS,0.2,1.0,0.6974,No,22.59
+A4-12,common,known_item,Selective Dissemination of Information,V2,1,18;482;1415;121;1298,18,PASS,0.2,1.0,0.6202,No,20.74
+A4-13,common,known_item,Indexing and Abstracting by Association,V2,1,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,23.42
+A4-14,common,known_item,An Experiment in Automatic Indexing,V2,1,51;1144;830;499;489,51,PASS,0.2,1.0,0.7964,No,22.23
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V2,1,56;834;848;997;880,56,PASS,0.2,1.0,0.8645,No,23.94
+A4-16,common,known_item,Information Science: What Is It?,V2,1,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,25.85
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V2,1,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,24.7
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V2,1,509;448;566;606;817,509,PASS,0.2,1.0,0.8281,No,23.63
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V2,1,27;67;497;842;490,27,PASS,0.2,1.0,0.7922,No,25.55
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V2,1,521;511;442;329;836,521,PASS,0.2,1.0,0.7434,No,25.72
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V2,1,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,24.52
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V2,1,514;814;579;1280;1427,514,PASS,0.2,1.0,0.7943,No,22.55
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V2,1,529;734;534;511;1058,529,PASS,0.2,1.0,0.7677,No,25.62
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V2,1,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,26.4
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V2,1,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,28.57
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V2,1,20;353;171;17;188,20,PASS,0.2,1.0,0.7946,No,23.16
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V2,1,48;106;110;804;1340,48,PASS,0.2,1.0,0.812,No,19.7
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V2,1,528;1404;252;593;124,528,PASS,0.2,1.0,0.5627,No,19.72
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V2,1,518;575;579;451;606,518,PASS,0.2,1.0,0.8538,No,26.04
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V2,1,520;741;727;740;733,520,PASS,0.2,1.0,0.7059,No,23.18
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V2,1,,11,FAIL,0.0,0.0,0.2883,Yes,16.01
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V2,1,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,17.41
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V2,1,1423;1450;1317;6;22,6,PASS,0.2,0.25,0.611,No,27.02
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V2,1,55;751;778;759;765,55,PASS,0.2,1.0,0.6906,No,26.27
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V2,1,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,19.46
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V2,1,,,PASS,0.0,0.0,0.1515,Yes,18.25
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V2,2,1;282;1074;354;257,1;16,PASS,0.2,1.0,0.4873,No,22.56
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V2,2,14;712;657;556;857,6,FAIL,0.0,0.0,0.4774,No,25.19
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V2,2,7;1211;1212;948;1052,7,PASS,0.2,1.0,0.7807,No,28.68
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V2,2,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,24.73
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V2,2,49;252;676;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,22.91
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V2,2,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,29.75
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V2,2,487;1327;259;70;523,42;43;58,FAIL,0.0,0.0,0.4957,No,24.32
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V2,2,959;46;280;36;926,46,PASS,0.2,0.5,0.5906,No,21.44
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V2,2,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,23.4
+A4-10,common,known_item,Use Made of Technical Libraries,V2,2,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,19.45
+A4-11,common,known_item,The Acquisition of Library Materials,V2,2,11;1052;352;12;651,11,PASS,0.2,1.0,0.6974,No,19.76
+A4-12,common,known_item,Selective Dissemination of Information,V2,2,18;482;1415;121;1298,18,PASS,0.2,1.0,0.6202,No,19.47
+A4-13,common,known_item,Indexing and Abstracting by Association,V2,2,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,17.83
+A4-14,common,known_item,An Experiment in Automatic Indexing,V2,2,51;1144;830;499;489,51,PASS,0.2,1.0,0.7964,No,20.55
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V2,2,56;834;848;997;880,56,PASS,0.2,1.0,0.8645,No,23.0
+A4-16,common,known_item,Information Science: What Is It?,V2,2,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,20.07
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V2,2,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,24.37
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V2,2,509;448;566;606;817,509,PASS,0.2,1.0,0.8281,No,21.5
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V2,2,27;67;497;842;490,27,PASS,0.2,1.0,0.7922,No,22.1
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V2,2,521;511;442;329;836,521,PASS,0.2,1.0,0.7434,No,21.49
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V2,2,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,22.49
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V2,2,514;814;579;1280;1427,514,PASS,0.2,1.0,0.7943,No,19.6
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V2,2,529;734;534;511;1058,529,PASS,0.2,1.0,0.7677,No,21.73
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V2,2,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,24.29
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V2,2,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,27.57
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V2,2,20;353;171;17;188,20,PASS,0.2,1.0,0.7946,No,24.3
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V2,2,48;106;110;804;1340,48,PASS,0.2,1.0,0.812,No,22.07
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V2,2,528;1404;252;593;124,528,PASS,0.2,1.0,0.5627,No,22.67
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V2,2,518;575;579;451;606,518,PASS,0.2,1.0,0.8538,No,17.42
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V2,2,520;741;727;740;733,520,PASS,0.2,1.0,0.7059,No,17.39
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V2,2,,11,FAIL,0.0,0.0,0.2883,Yes,15.32
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V2,2,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,16.78
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V2,2,1423;1450;1317;6;22,6,PASS,0.2,0.25,0.611,No,26.01
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V2,2,55;751;778;759;765,55,PASS,0.2,1.0,0.6906,No,22.47
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V2,2,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,17.7
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V2,2,,,PASS,0.0,0.0,0.1515,Yes,13.98
+A4-01,common,conceptual_mismatch,history and evolution of decimal book shelving schemes since 1876,V2,3,1;282;1074;354;257,1;16,PASS,0.2,1.0,0.4873,No,22.72
+A4-02,common,conceptual_mismatch,teaching library students how to write document summaries beyond basic rules,V2,3,14;712;657;556;857,6,FAIL,0.0,0.0,0.4774,No,20.77
+A4-03,common,conceptual_mismatch,architectural floor plans and building design for university libraries,V2,3,7;1211;1212;948;1052,7,PASS,0.2,1.0,0.7807,No,24.28
+A4-04,common,conceptual_mismatch,how engineers and scientists share technical knowledge inside research labs,V2,3,241;1321;1408;1099;311,15,FAIL,0.0,0.0,0.5585,No,23.94
+A4-05,common,conceptual_mismatch,automated alerts that notify researchers when new papers match their interests,V2,3,49;252;676;1298;1273,18;49;507,PASS,0.2,1.0,0.5455,No,26.58
+A4-06,common,conceptual_mismatch,checking how many books are lost or missing from library shelves,V2,3,23;816;926;264;364,23,PASS,0.2,1.0,0.6711,No,25.53
+A4-07,common,conceptual_mismatch,why people disagree when judging whether a search result matches a query,V2,3,487;1327;259;70;523,42;43;58,FAIL,0.0,0.0,0.4957,No,23.21
+A4-08,common,conceptual_mismatch,deciding which infrequently borrowed books to remove from stacks or buy duplicates,V2,3,959;46;280;36;926,46,PASS,0.2,0.5,0.5906,No,23.19
+A4-09,common,conceptual_mismatch,building controlled vocabulary lists for computerized text retrieval,V2,3,30;1448;619;1381;608,501;504,FAIL,0.0,0.0,0.767,No,21.66
+A4-10,common,known_item,Use Made of Technical Libraries,V2,3,2;977;1404;1318;153,2,PASS,0.2,1.0,0.6299,No,20.77
+A4-11,common,known_item,The Acquisition of Library Materials,V2,3,11;1052;352;12;651,11,PASS,0.2,1.0,0.6974,No,20.36
+A4-12,common,known_item,Selective Dissemination of Information,V2,3,18;482;1415;121;1298,18,PASS,0.2,1.0,0.6202,No,21.48
+A4-13,common,known_item,Indexing and Abstracting by Association,V2,3,26;566;715;315;562,26,PASS,0.2,1.0,0.6083,No,23.36
+A4-14,common,known_item,An Experiment in Automatic Indexing,V2,3,51;1144;830;499;489,51,PASS,0.2,1.0,0.7964,No,24.67
+A4-15,common,known_item,Computer-Produced Micro-Library Catalog,V2,3,56;834;848;997;880,56,PASS,0.2,1.0,0.8645,No,27.62
+A4-16,common,known_item,Information Science: What Is It?,V2,3,60;469;599;85;537,60,PASS,0.2,1.0,0.8044,No,27.76
+A4-17,common,known_item,Information-Seeking Behavior of Catalog Users,V2,3,502;1404;963;655;1445,502,PASS,0.2,1.0,0.7869,No,21.65
+A4-18,common,known_item,The Use of Hierarchic Clustering in Information Retrieval,V2,3,509;448;566;606;817,509,PASS,0.2,1.0,0.8281,No,23.21
+A4-19,rare,niche_concept,simulating several years of large information system cost and operations,V2,3,27;67;497;842;490,27,PASS,0.2,1.0,0.7922,No,23.37
+A4-20,rare,niche_concept,reducing bibliographic file storage size using modified run-length coding,V2,3,521;511;442;329;836,521,PASS,0.2,1.0,0.7434,No,23.67
+A4-21,rare,niche_concept,zero-one linear programming model for choosing which journals a library should buy,V2,3,515;428;415;167;364,515,PASS,0.2,1.0,0.7334,No,26.16
+A4-22,rare,niche_concept,evaluating the EARS epilepsy abstracts online natural language search system,V2,3,514;814;579;1280;1427,514,PASS,0.2,1.0,0.7943,No,53.51
+A4-23,rare,niche_concept,combining microform storage and remote computer terminals for retrospective search,V2,3,529;734;534;511;1058,529,PASS,0.2,1.0,0.7677,No,23.52
+A4-24,rare,niche_concept,comparing 334 Physical Review papers using bibliographic coupling and subject indexing,V2,3,50;473;632;39;604,50,PASS,0.2,1.0,0.8717,No,32.12
+A4-25,rare,rare_known_item,Bradford's Law and the Keenan-Atherton Data,V2,3,55;751;1085;1086;778,55,PASS,0.2,1.0,0.8732,No,22.21
+A4-26,rare,rare_known_item,The Age of Jewett: Charles Coffin Jewett and American Librarianship 1841-1868,V2,3,20;353;171;17;188,20,PASS,0.2,1.0,0.7946,No,20.82
+A4-27,rare,rare_known_item,The Norms of Citation Behavior: Prolegomena to the Footnote,V2,3,48;106;110;804;1340,48,PASS,0.2,1.0,0.812,No,22.97
+A4-28,rare,rare_known_item,Customized User Services via Interactions with LEADERMART,V2,3,528;1404;252;593;124,528,PASS,0.2,1.0,0.5627,No,21.29
+A4-29,rare,rare_known_item,A Bayesian Approach to Interactive Retrieval,V2,3,518;575;579;451;606,518,PASS,0.2,1.0,0.8538,No,18.09
+A4-30,rare,rare_known_item,CA Condensates as a Retrospective Search Tool A Commentary,V2,3,520;741;727;740;733,520,PASS,0.2,1.0,0.7059,No,21.99
+A4-31,difficult,misspelled_title,Acquisiton of Librray Materals,V2,3,,11,FAIL,0.0,0.0,0.2883,Yes,15.77
+A4-32,difficult,misspelled_title,Selectve Disseminaton of Informaton,V2,3,1169;1101;1190;540;585,18,FAIL,0.0,0.0,0.6383,No,15.59
+A4-33,difficult,negation_constraint,training librarians without focusing only on mechanical how-to-do-it abstracting steps,V2,3,1423;1450;1317;6;22,6,PASS,0.2,0.25,0.611,No,24.03
+A4-34,difficult,negation_constraint,why the Keenan-Atherton journal dataset fails to obey Bradford's scattering law,V2,3,55;751;778;759;765,55,PASS,0.2,1.0,0.6906,No,21.73
+A4-35,difficult,ambiguous_short_title,Two Kinds of Power,V2,3,3;1172;94;665;124,3,PASS,0.2,1.0,0.3473,Yes,14.77
+A4-36,difficult,off_topic,how to bake sourdough bread with starter and oven steam,V2,3,,,PASS,0.0,0.0,0.1515,Yes,16.18
