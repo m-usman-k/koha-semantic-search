@@ -13,11 +13,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSIGN4_DIR = BASE_DIR.parent / "Assignments" / "Assignment-04"
-
-
-def set_cell_shading(cell, fill_hex: str) -> None:
-    shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
-    cell._tc.get_or_add_tcPr().append(shading)
+BLACK = RGBColor(0, 0, 0)
 
 
 def set_cell_margins(cell, top=60, bottom=60, left=100, right=100) -> None:
@@ -31,8 +27,24 @@ def set_cell_margins(cell, top=60, bottom=60, left=100, right=100) -> None:
     tcPr.append(tcMar)
 
 
+def set_table_black_borders(table) -> None:
+    """Apply simple single black borders to the entire table."""
+    tblPr = table._tbl.tblPr
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        "</w:tblBorders>"
+    )
+    tblPr.append(borders)
+
+
 def add_hyperlink(paragraph, url: str, text: str | None = None, font_size: float = 11.0):
-    """Append a real clickable Word hyperlink (<w:hyperlink>) to a paragraph."""
+    """Append a clickable Word hyperlink (<w:hyperlink>) in black Times New Roman."""
     display = text or url
     r_id = paragraph.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
     hyperlink = parse_xml(
@@ -44,7 +56,7 @@ def add_hyperlink(paragraph, url: str, text: str | None = None, font_size: float
     rPr = parse_xml(
         f'<w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         f'<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
-        f'<w:color w:val="0563C1"/>'
+        f'<w:color w:val="000000"/>'
         f'<w:u w:val="single"/>'
         f'<w:sz w:val="{int(font_size * 2)}"/>'
         f'</w:rPr>'
@@ -61,6 +73,8 @@ def add_hyperlink(paragraph, url: str, text: str | None = None, font_size: float
 def add_field(paragraph, field_text: str) -> None:
     """Insert a Word field code (e.g., TOC, PAGE) into a paragraph."""
     run = paragraph.add_run()
+    run.font.name = "Times New Roman"
+    run.font.color.rgb = BLACK
     fldChar1 = parse_xml(r'<w:fldChar %s w:fldCharType="begin"/>' % nsdecls("w"))
     instrText = parse_xml(r'<w:instrText %s xml:space="preserve"> %s </w:instrText>' % (nsdecls("w"), field_text))
     fldChar2 = parse_xml(r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w"))
@@ -83,10 +97,12 @@ def add_body_p(doc, text: str = "", indent: bool = True, bold_prefix: str = "") 
         r0.bold = True
         r0.font.name = "Times New Roman"
         r0.font.size = Pt(11)
+        r0.font.color.rgb = BLACK
     if text:
         r = p.add_run(text)
         r.font.name = "Times New Roman"
         r.font.size = Pt(11)
+        r.font.color.rgb = BLACK
     return p
 
 
@@ -100,37 +116,39 @@ def add_bullet(doc, bold_prefix: str, text: str) -> None:
         r0.bold = True
         r0.font.name = "Times New Roman"
         r0.font.size = Pt(11)
+        r0.font.color.rgb = BLACK
     r = p.add_run(text)
     r.font.name = "Times New Roman"
     r.font.size = Pt(11)
+    r.font.color.rgb = BLACK
 
 
 def add_code_block(doc, code_text: str) -> None:
+    """Plain Times New Roman 9.5 pt black listing with simple left indent and no shading."""
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(3)
     p.paragraph_format.space_after = Pt(5)
-    p.paragraph_format.left_indent = Inches(0.25)
+    p.paragraph_format.left_indent = Inches(0.35)
     p.paragraph_format.line_spacing = 1.0
-    pPr = p._p.get_or_add_pPr()
-    pPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="F3F4F6"/>'))
     r = p.add_run(code_text)
-    r.font.name = "Consolas"
-    r.font.size = Pt(9)
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(9.5)
+    r.font.color.rgb = BLACK
 
 
 def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths: list[float] | None = None, font_size: float = 9.5):
+    """Simple white-background table with thin black lines and black Times New Roman text."""
     table = doc.add_table(rows=1 + len(rows), cols=len(headers))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_black_borders(table)
 
-    # Header row
     hdr_cells = table.rows[0].cells
     trPr = table.rows[0]._tr.get_or_add_trPr()
     trPr.append(parse_xml(f'<w:tblHeader {nsdecls("w")}/>'))
     for idx, text in enumerate(headers):
         cell = hdr_cells[idx]
-        set_cell_shading(cell, "1E3A5F")
-        set_cell_margins(cell, 70, 70, 90, 90)
+        set_cell_margins(cell, 65, 65, 90, 90)
         p = cell.paragraphs[0]
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
@@ -138,19 +156,16 @@ def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths:
         r.bold = True
         r.font.name = "Times New Roman"
         r.font.size = Pt(font_size)
-        r.font.color.rgb = RGBColor(255, 255, 255)
+        r.font.color.rgb = BLACK
         if col_widths and idx < len(col_widths):
             cell.width = Inches(col_widths[idx])
 
-    # Data rows
     for r_idx, row_data in enumerate(rows):
         row_cells = table.rows[r_idx + 1].cells
         trPr_r = table.rows[r_idx + 1]._tr.get_or_add_trPr()
         trPr_r.append(parse_xml(f'<w:cantSplit {nsdecls("w")}/>'))
-        bg = "F8FAFC" if r_idx % 2 == 1 else "FFFFFF"
         for c_idx, val in enumerate(row_data):
             cell = row_cells[c_idx]
-            set_cell_shading(cell, bg)
             set_cell_margins(cell, 55, 55, 90, 90)
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
@@ -159,6 +174,7 @@ def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths:
             r = p.add_run(str(val))
             r.font.name = "Times New Roman"
             r.font.size = Pt(font_size)
+            r.font.color.rgb = BLACK
             if col_widths and c_idx < len(col_widths):
                 cell.width = Inches(col_widths[c_idx])
 
@@ -178,6 +194,7 @@ def add_caption(doc, style_name: str, text: str) -> None:
     r.italic = True
     r.font.name = "Times New Roman"
     r.font.size = Pt(10)
+    r.font.color.rgb = BLACK
 
 
 def build_report() -> Path:
@@ -189,7 +206,6 @@ def build_report() -> Path:
 
     doc = docx.Document()
 
-    # Page setup: US Letter, 1 inch margins
     sec = doc.sections[0]
     sec.page_width = Inches(8.5)
     sec.page_height = Inches(11.0)
@@ -199,22 +215,20 @@ def build_report() -> Path:
     sec.right_margin = Inches(1.0)
     sec.different_first_page_header_footer = True
 
-    # Base Normal style
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
     normal.font.size = Pt(11)
+    normal.font.color.rgb = BLACK
 
-    # Heading styles (16 pt H1, 14 pt H2, 12 pt H3)
-    for level, size, color in [(1, 16, (30, 58, 95)), (2, 14, (30, 58, 95)), (3, 12, (15, 23, 42))]:
+    for level, size in [(1, 16), (2, 14), (3, 12)]:
         st = doc.styles[f"Heading {level}"]
         st.font.name = "Times New Roman"
         st.font.size = Pt(size)
         st.font.bold = True
-        st.font.color.rgb = RGBColor(*color)
+        st.font.color.rgb = BLACK
         st.paragraph_format.space_before = Pt(10 if level == 1 else 7)
         st.paragraph_format.space_after = Pt(4)
 
-    # Custom caption styles for LOF and LOT
     for cap_style in ("Figure Caption", "Table Caption"):
         if cap_style not in doc.styles:
             st = doc.styles.add_style(cap_style, docx.enum.style.WD_STYLE_TYPE.PARAGRAPH)
@@ -222,38 +236,39 @@ def build_report() -> Path:
             st.font.size = Pt(10)
             st.font.bold = True
             st.font.italic = True
+            st.font.color.rgb = BLACK
 
-    # Header & Footer on content pages
     hdr_p = sec.header.paragraphs[0]
     hdr_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     hr = hdr_p.add_run("Assignment-04 | Software Construction and Development | CSE325")
     hr.font.name = "Times New Roman"
     hr.font.size = Pt(9.5)
-    hr.font.color.rgb = RGBColor(100, 116, 139)
+    hr.font.color.rgb = BLACK
 
     ftr_p = sec.footer.paragraphs[0]
     ftr_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     fr1 = ftr_p.add_run("BSSE | Semester 7 | BSSE-7 | FA23-BSE-082 | FA23-BSE-085 | Page ")
     fr1.font.name = "Times New Roman"
     fr1.font.size = Pt(9.5)
-    fr1.font.color.rgb = RGBColor(100, 116, 139)
+    fr1.font.color.rgb = BLACK
     add_field(ftr_p, "PAGE")
 
     # ================= 1. COVER PAGE =================
-    for line, sz, bold in [
-        ("COMSATS UNIVERSITY ISLAMABAD", 18, True),
-        ("Department of Computer Sciences", 14, True),
-        ("CSE325 - SOFTWARE CONSTRUCTION AND DEVELOPMENT", 14, True),
-        ("ASSIGNMENT-04 (CLO-4)", 16, True),
+    for line, sz in [
+        ("COMSATS UNIVERSITY ISLAMABAD", 18),
+        ("Department of Computer Sciences", 14),
+        ("CSE325 - SOFTWARE CONSTRUCTION AND DEVELOPMENT", 14),
+        ("ASSIGNMENT-04 (CLO-4)", 16),
     ]:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(4)
         p.paragraph_format.space_after = Pt(4)
         r = p.add_run(line)
-        r.bold = bold
+        r.bold = True
         r.font.name = "Times New Roman"
         r.font.size = Pt(sz)
+        r.font.color.rgb = BLACK
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -263,7 +278,7 @@ def build_report() -> Path:
     rt.bold = True
     rt.font.name = "Times New Roman"
     rt.font.size = Pt(16)
-    rt.font.color.rgb = RGBColor(30, 58, 95)
+    rt.font.color.rgb = BLACK
 
     add_styled_table(
         doc,
@@ -313,15 +328,15 @@ def build_report() -> Path:
     doc.add_heading("1. Project Recap (Assignments 1 to 3)", level=1)
     add_body_p(
         doc,
-        "This project extends the Online Public Access Catalogue (OPAC) search workflow of Koha, an open-source Integrated Library System (ILS). "
-        "In Assignment 1 (Q4a), we identified vocabulary mismatch as Koha's primary retrieval limitation because its documented keyword search joins multi-word queries with AND and fails when patrons phrase questions in natural language rather than MARC subject headings. "
-        "We evaluated supervised learning-to-rank, dense semantic retrieval, and generative RAG, selecting local dense semantic retrieval with sentence embeddings while keeping all relational records, availability, holds, and permissions deterministic.",
+        "This report continues our work on the Online Public Access Catalogue (OPAC) search workflow of Koha, an open-source Integrated Library System (ILS). "
+        "In Assignment 1 (Q4a), we identified vocabulary mismatch as Koha's main retrieval weakness because its default keyword search joins multiple words with AND and misses records when patrons use everyday wording instead of MARC subject terms. "
+        "We compared learning-to-rank, dense semantic retrieval, and generative RAG, and chose local dense semantic retrieval with sentence embeddings while keeping all relational records, availability, holds, and permissions deterministic.",
     )
     add_body_p(
         doc,
-        "In Assignment 2, we isolated five new AI-support entities (AI_SEARCH_RESULT, AI_FEEDBACK, MODEL_VERSION, VECTOR_INDEX, AI_EVENT_LOG) from Koha's authoritative tables (biblio, biblioitems, items, biblio_metadata, borrowers) and designed six OPAC UI states including loading, confidence badges, patron feedback, low-confidence review, fallback, and empty states. "
-        "In Assignment 3, we implemented the Python/Flask prototype (V1, tagged a3-final) using SQLite FTS5 BM25 (OR mode) as the keyword baseline, all-MiniLM-L6-v2 ONNX embeddings (384-d) behind SemanticSearchAdapter, and a 50/50 linear hybrid merge with confidence threshold 0.39. "
-        "While all 39 tests passed and hybrid search beat keyword OR on 245 CISI/LISA queries (+0.046 nDCG@10), error analysis (A3 Table 16) revealed that V1 pushed strong exact-title and dominant keyword matches downward on 33 queries. Assignment 4 addresses that exact defect in V2 (tagged a4-final) and evaluates V0, V1, and V2 on 36 brand-new unseen queries.",
+        "In Assignment 2, we added five AI-support entities (AI_SEARCH_RESULT, AI_FEEDBACK, MODEL_VERSION, VECTOR_INDEX, AI_EVENT_LOG) separate from Koha's authoritative tables (biblio, biblioitems, items, biblio_metadata, borrowers) and designed six OPAC UI states including loading, AI labels, feedback, low-confidence review, fallback, and empty states. "
+        "In Assignment 3, we built the Python/Flask prototype (V1, tagged a3-final) using SQLite FTS5 BM25 (OR mode) as the keyword baseline, all-MiniLM-L6-v2 ONNX embeddings (384 dimensions) behind SemanticSearchAdapter, and a 50/50 linear hybrid merge with confidence threshold 0.39. "
+        "All 39 tests passed and hybrid search beat keyword OR on 245 CISI/LISA queries (+0.046 nDCG@10), but error analysis (A3 Table 16) showed that V1 pushed strong exact-title and dominant keyword matches down on 33 queries. Assignment 4 fixes that defect in V2 (tagged a4-final) and tests V0, V1, and V2 on 36 new unseen queries.",
     )
 
     # ================= 4. QUESTION 1 =================
@@ -330,10 +345,10 @@ def build_report() -> Path:
     doc.add_heading("2.1 Q1(a) Traceability and Module Selection", level=2)
     add_body_p(
         doc,
-        "Table 1 maps every AI-related module in the Koha Semantic Search system to its requirements, Assignment 1 limitation/technique, Assignment 2 entity/screen, Assignment 3 tests, and traditional baseline. "
-        "We selected the Hybrid Ranker & Semantic Search Orchestrator (rules.merge_v2 / orchestrator.py) for improvement in Assignment 4 because Assignment 3 error analysis (Table 16) recorded 33 queries where V1 ranked worse than keyword OR due to unprotected exact titles and linear score normalization.",
+        "Table 1 links each AI module in our Koha Semantic Search system to its requirement ID, Assignment 1 limitation and technique, Assignment 2 entity and screen, Assignment 3 test results, and traditional baseline. "
+        "We chose the Hybrid Ranker and Search Orchestrator (rules.merge_v2 / orchestrator.py) for improvement in Assignment 4 because Assignment 3 error analysis (Table 16) recorded 33 queries where V1 ranked worse than keyword OR due to unprotected exact titles and linear score dilution.",
     )
-    add_caption(doc, "Table Caption", "Table 1. End-to-end traceability of AI modules across Assignments 1 to 4.")
+    add_caption(doc, "Table Caption", "Table 1. Traceability of AI modules across Assignments 1 to 4.")
     add_styled_table(
         doc,
         ["AI Module", "Req. ID & Requirement", "A1 Limitation & AI Technique", "A2 Entity & Screen", "A3 Test IDs & Results", "Traditional Baseline (V0)"],
@@ -378,8 +393,8 @@ def build_report() -> Path:
     doc.add_heading("2.2 Q1(b) New Unseen Test Set (36 Cases)", level=2)
     add_body_p(
         doc,
-        "To prevent data leakage or reuse of Assignment 3's CISI.QRY benchmark, we authored 36 brand-new test cases (A4-01 to A4-36, stored in data/test_set_a4.json) directly against the 1,460-record CISI catalogue (data/koha_cisi.db) and verified zero string overlap with CISI.QRY. "
-        "Each test case's ground-truth biblionumber(s) were verified by inspecting the title and abstract fields of the corresponding CISI.ALL records before running any evaluation.",
+        "To avoid reusing Assignment 3's CISI.QRY queries, we wrote 36 new test cases (A4-01 to A4-36, saved in data/test_set_a4.json) against the 1,460-record CISI catalogue (data/koha_cisi.db) and checked that none of them appear in CISI.QRY. "
+        "Before running any evaluation, we checked the title and abstract of each target record in CISI.ALL to confirm the expected biblionumber(s).",
     )
     add_caption(doc, "Table Caption", "Table 2. Breakdown of the 36 unseen Assignment 4 test cases.")
     add_styled_table(
@@ -397,12 +412,12 @@ def build_report() -> Path:
     doc.add_heading("2.3 Q1(c) Pass Rule and Acceptance Criteria (Set Before Runs)", level=2)
     add_body_p(
         doc,
-        "Before executing any evaluation run, we defined the following pass rule and quantitative acceptance criteria for our search module:",
+        "Before running V0, V1, or V2, we set the following pass rule and minimum acceptance criteria:",
     )
-    add_bullet(doc, "Per-Case Pass Rule: ", "For on-topic queries (A4-01 to A4-35), an output PASSES if at least one verified relevant_id appears in the Top 5 results (Hit@5, k=5). For the off-topic query (A4-36), an output PASSES if no irrelevant AI results are injected (AI confidence < 0.39 triggering low-confidence/fallback protection, or 0 hits in V0). Measures reported: Pass rate (%), Precision@5, and MRR@5.")
-    add_bullet(doc, "Quality Criterion (Pass Rate >= 80% and MRR@5 >= 0.75): ", "V1 achieved 80.56% on our validation design expectations; V2 must match or exceed 80% overall pass rate and improve MRR@5 above 0.75 by restoring exact titles and dominant keyword leads to Rank 1.")
-    add_bullet(doc, "Consistency Criterion (100% across 3 runs): ", "Because all ranking, tie-breaking (lower biblionumber), and CPU ONNX inference are deterministic, all 36 cases must yield identical Pass/Fail outcomes across 3 repeated runs.")
-    add_bullet(doc, "Response Time Criterion (Median <= 100 ms, Slowest <= 1,500 ms): ", "Maintains Assignment 1 NFR-01 (<= 1.5 s) so OPAC responsiveness never degrades under local CPU inference.")
+    add_bullet(doc, "Per-Case Pass Rule: ", "For on-topic queries (A4-01 to A4-35), an output PASSES if at least one verified relevant_id appears in the Top 5 results (Hit@5, k=5). For the off-topic query (A4-36), an output PASSES if no irrelevant AI results are shown (AI confidence < 0.39 triggering low-confidence fallback, or 0 hits in V0). Measures reported: Pass rate (%), Precision@5, and MRR@5.")
+    add_bullet(doc, "Quality Criterion (Pass Rate >= 80% and MRR@5 >= 0.75): ", "V1 reached 80.56% on our baseline design; V2 should stay at or above 80% overall pass rate and raise MRR@5 above 0.75 by keeping exact titles and strong keyword leads at Rank 1.")
+    add_bullet(doc, "Consistency Criterion (100% across 3 runs): ", "Because ranking, tie-breaking (lower biblionumber), and CPU ONNX inference are deterministic, all 36 cases must give the same Pass/Fail result across all 3 runs.")
+    add_bullet(doc, "Response Time Criterion (Median <= 100 ms, Slowest <= 1,500 ms): ", "Keeps Assignment 1 NFR-01 (<= 1.5 s) so OPAC search stays fast on local CPU.")
 
     # ================= 5. QUESTION 2 =================
     doc.add_heading("3. Question 2: Improve and Retest One AI Module", level=1)
@@ -410,7 +425,7 @@ def build_report() -> Path:
     doc.add_heading("3.1 Q2(a) Improvement with Tool-Generated Code", level=2)
     add_body_p(
         doc,
-        "Targeted Weakness: Assignment 3 Error Analysis (Table 16, 'Good keyword match pushed down') and Risk Register (Table 19, 'AI results confidently wrong: 33 queries worse than keyword OR') recorded that V1's linear 50/50 merge (rules.merge) divided semantic scores by max_sem (inflating borderline semantic lists to 1.0) and ignored exact title matches or strong BM25 leads. "
+        "Targeted Weakness: Assignment 3 Error Analysis (Table 16, 'Good keyword match pushed down') and Risk Register (Table 19, 'AI results confidently wrong: 33 queries worse than keyword OR') showed that V1's linear 50/50 merge (rules.merge) divided semantic scores by max_sem (inflating weak semantic lists to 1.0) and ignored exact title matches or strong BM25 leads. "
         "Tool Used: Antigravity AI Coding Assistant (Gemini Neon Medium), prompted on 20 December 2026.",
     )
     add_body_p(doc, "Exact Prompt Given to Tool:", indent=False, bold_prefix="")
@@ -422,16 +437,16 @@ def build_report() -> Path:
         "weight to <= 0.20 when lead_ratio >= 1.35, (3) use raw cosine similarity instead of dividing by max_sem, and "
         "(4) validate query is str and lead_ratio_threshold > 1.0. Keep V1 merge() intact for regression and comparison.",
     )
-    add_body_p(doc, "Raw Output Summary & Review Decisions:", indent=False, bold_prefix="")
+    add_body_p(doc, "Review of Tool Output:", indent=False, bold_prefix="")
     add_caption(doc, "Table Caption", "Table 3. Review of tool-generated V2 code changes (accepted, edited, rejected).")
     add_styled_table(
         doc,
         ["Generated Element", "Decision", "Reason"],
         [
-            ["normalize_title() & exact_title_ids boost (+2.0)", "Accepted", "Cleanly guarantees exact-title matches stay above non-title semantic neighbors while preserving relative order."],
-            ["BM25 lead_ratio >= 1.35 guard & top2==0 guard", "Accepted with edit", "Added explicit single-candidate check (len(lexical) == 1) so single strong keyword hits also get w_eff <= 0.20."],
-            ["Confidence-scaled sem_map (raw cosine score)", "Accepted", "Prevents weak 0.40 semantic lists from being rescaled to 1.0."],
-            ["Replacing rules.merge() in-place", "Rejected", "Kept rules.merge() (V1) alongside merge_v2() so evaluate_a4.py can compare V1 and V2 on the same database and all A3 tests stay untouched."],
+            ["normalize_title() & exact_title_ids boost (+2.0)", "Accepted", "Keeps exact-title matches above non-title semantic neighbors while keeping relative order."],
+            ["BM25 lead_ratio >= 1.35 guard & top2==0 guard", "Accepted with edit", "Added a single-candidate check (len(lexical) == 1) so single strong keyword hits also get w_eff <= 0.20."],
+            ["Confidence-scaled sem_map (raw cosine score)", "Accepted", "Stops weak 0.40 semantic lists from being rescaled to 1.0."],
+            ["Replacing rules.merge() in-place", "Rejected", "Kept rules.merge() (V1) alongside merge_v2() so evaluate_a4.py can compare V1 and V2 on the same database and all A3 tests stay intact."],
         ],
         col_widths=[2.1, 1.2, 3.2],
         font_size=9.0,
@@ -440,9 +455,9 @@ def build_report() -> Path:
     doc.add_heading("3.2 Q2(b) Regression Test (Assignment 3 Suite TC-01 to TC-39)", level=2)
     add_body_p(
         doc,
-        "We reran the entire 39-test Assignment 3 regression suite (tests/test_a3_suite.py) against the updated codebase. "
-        "All 39 tests passed (39/39 passed, 0 failed), with zero status regressions compared to V1 (a3-final). "
-        "Table 4 summarizes the regression groups, and Appendix C contains the full pytest execution output.",
+        "We reran the full 39-test Assignment 3 suite (tests/test_a3_suite.py) on V2. "
+        "All 39 tests passed (39/39 passed, 0 failed), with no status changes compared to V1 (a3-final). "
+        "Table 4 summarizes the groups, and Appendix B shows the full pytest output.",
     )
     add_caption(doc, "Table Caption", "Table 4. Assignment 3 regression suite summary on V2 (39/39 passed).")
     add_styled_table(
@@ -463,8 +478,8 @@ def build_report() -> Path:
     doc.add_heading("3.3 Q2(c) New Tests for V2 (TC-40 to TC-45)", level=2)
     add_body_p(
         doc,
-        "We wrote and executed 6 new tests (TC-40 to TC-45 in tests/test_a4_new.py) specifically exercising boundary values, invalid inputs, malformed AI output, timeout fallback, exact-title protection, and lead-ratio guarding. "
-        "During test collection, an initial ModuleNotFoundError occurred because tests/__init__.py was missing; adding tests/__init__.py resolved the packaging defect and all 45 tests (39 A3 + 6 A4) passed in 4.65 s.",
+        "We wrote and ran 6 new tests (TC-40 to TC-45 in tests/test_a4_new.py) covering boundary values, invalid inputs, malformed AI output, timeout fallback, exact-title protection, and lead-ratio guarding. "
+        "On the first collection run, pytest raised ModuleNotFoundError because tests/__init__.py was missing. Adding tests/__init__.py fixed the import issue, and all 45 tests (39 A3 + 6 A4) passed in 4.65 s.",
     )
     add_caption(doc, "Table Caption", "Table 5. New test cases TC-40 to TC-45 for V2 improvement.")
     add_styled_table(
@@ -489,10 +504,10 @@ def build_report() -> Path:
     v1 = summary["versions"]["V1"]
     v2 = summary["versions"]["V2"]
 
-    doc.add_heading("4.1 Q3(a) Quantitative Results and Worked Calculations", level=2)
+    doc.add_heading("4.1 Q3(a) Measured Results and Worked Calculations", level=2)
     add_body_p(
         doc,
-        "All three versions (V0, V1, V2) were evaluated on the exact same 36 unseen test cases in data/test_set_a4.json against the 1,460-record CISI SQLite FTS5 + ONNX database, with V1 and V2 executed three times each under identical settings. Complete per-run rows are stored in results_a4.csv.",
+        "V0, V1, and V2 were run on the same 36 unseen test cases in data/test_set_a4.json against the 1,460-record CISI SQLite FTS5 + ONNX database, with V1 and V2 run three times each under the same settings. All per-run rows are saved in results_a4.csv.",
     )
     add_caption(doc, "Table Caption", "Table 6. Comparison of V0 (Traditional), V1 (A3 AI), and V2 (A4 AI) on 36 unseen cases.")
     add_styled_table(
@@ -530,11 +545,10 @@ def build_report() -> Path:
 
     add_body_p(doc, "Worked Calculations (from results_a4.csv, Run 1):", indent=False, bold_prefix="")
     add_bullet(doc, "Overall Pass Rate (V2): ", "30 passed / 36 total = 0.83333 -> 83.33%.")
-    add_bullet(doc, "Precision@5 (V2, 35 on-topic cases): ", "Sum of per-query P@5 = 5.8000 / 35 = 0.1657 (note: because 29 of 35 on-topic cases have exactly 1 relevant record in CISI, the theoretical ceiling for P@5 on single-answer queries is 0.2000).")
+    add_bullet(doc, "Precision@5 (V2, 35 on-topic cases): ", "Sum of per-query P@5 = 5.8000 / 35 = 0.1657 (note: because 29 of 35 on-topic cases have 1 relevant record in CISI, the maximum possible P@5 on single-answer queries is 0.2000).")
     add_bullet(doc, "MRR@5 (V2 vs V1): ", "Sum of reciprocal ranks over 35 on-topic cases = 27.750 / 35 = 0.7929 (up from 25.417 / 35 = 0.7262 in V1 and 24.033 / 35 = 0.6867 in V0).")
-    add_bullet(doc, "Cost per 1,000 Requests: ", "all-MiniLM-L6-v2 runs locally on CPU with zero external API fees ($0.00). At 24.61 ms median (~25 CPU-seconds per 1,000 queries) on a ~25 W laptop/VM ($0.08/kWh), compute energy cost is < $0.001 per 1,000 requests.")
+    add_bullet(doc, "Cost per 1,000 Requests: ", "all-MiniLM-L6-v2 runs locally on CPU with no API fees ($0.00). At 24.61 ms median (~25 CPU-seconds per 1,000 queries) on a 25 W CPU ($0.08/kWh), electricity cost is under $0.001 per 1,000 requests.")
 
-    # Embed 4 charts
     charts = [
         ("pass_rate_comparison.png", "Figure 1. Pass rate (Hit@5 %) across V0, V1, and V2 on the 36 unseen test cases."),
         ("precision_mrr_comparison.png", "Figure 2. Ranking quality (Precision@5 and MRR@5) on 35 on-topic unseen queries."),
@@ -573,14 +587,14 @@ def build_report() -> Path:
 
     add_body_p(
         doc,
-        "What the counts show: V2 strictly dominates both V0 (+2 net passes, 0 regressions) and V1 (+1 net pass on A4-11, 0 regressions). "
-        "Critically, V2 eliminated the exact-title demotion regression observed in V1 (A4-11) while keeping all gains on conceptual and negation queries (A4-16, A4-33).",
+        "What the counts show: V2 beat V0 by +2 net passes with 0 regressions, and beat V1 by +1 net pass (A4-11) with 0 regressions. "
+        "V2 fixed the exact-title demotion bug seen in V1 (A4-11) while keeping all gains on conceptual and negation queries (A4-16, A4-33).",
     )
 
     doc.add_heading("4.3 Q3(c) Cause Analysis of Six Key Cases", level=2)
     add_body_p(
         doc,
-        "Because the 'V0 Passed & V2 Failed' group has 0 cases in our measured run, we follow the assignment instruction and analyze: "
+        "Because the 'V0 Passed & V2 Failed' group has 0 cases in our run, we follow the assignment rule and examine: "
         "2 cases where V2 Passed & V0 Failed (A4-16, A4-33), 1 case where V2 Passed & V1 Failed (A4-11), and 3 cases where Both Failed (A4-31, A4-02, A4-09).",
     )
     add_caption(doc, "Table Caption", "Table 8. Root-cause analysis of six representative cases from Run 1.")
@@ -605,36 +619,36 @@ def build_report() -> Path:
     doc.add_heading("5.1 Q4(a) Adoption Decision", level=2)
     add_body_p(
         doc,
-        "Decision: Use a Hybrid Approach (adopt V2 behind the SEMANTIC_ENABLED feature flag, with Keyword OR as the deterministic fallback). "
-        "This decision is supported by three measured figures from Question 3: (1) V2 achieved an 83.33% overall pass rate (30/36), outperforming both V0 (77.78%, 28/36) and V1 (80.56%, 29/36) with zero regressions; "
-        "(2) V2 boosted MRR@5 from 0.6867 (V0) and 0.7262 (V1) to 0.7929 by restoring exact-title and dominant keyword matches (e.g., A4-11) to Rank 1; and "
-        "(3) V2 maintained a 24.61 ms median and 50.38 ms maximum latency, well below the 1,500 ms NFR-01 budget, with 100% consistency (36/36) across three runs. "
-        "Under this hybrid policy, Keyword OR (V0) is used alone whenever SEMANTIC_ENABLED=0, when semantic confidence is below 0.39 (e.g., A4-35, A4-36), or when the embedding service fails or times out (TC-42, TC-43); V2 hybrid merge is used for all confident in-domain queries.",
+        "Decision: Use a Hybrid Approach (adopt V2 behind the SEMANTIC_ENABLED feature flag, with Keyword OR as the fallback). "
+        "Three measured figures from Question 3 support this choice: (1) V2 reached an 83.33% overall pass rate (30/36), beating both V0 (77.78%, 28/36) and V1 (80.56%, 29/36) with zero regressions; "
+        "(2) V2 raised MRR@5 from 0.6867 (V0) and 0.7262 (V1) to 0.7929 by restoring exact-title and dominant keyword matches (such as A4-11) to Rank 1; and "
+        "(3) V2 ran in 24.61 ms median and 50.38 ms maximum latency, well below the 1,500 ms NFR-01 limit, with 100% consistency (36/36) across three runs. "
+        "Under this policy, Keyword OR (V0) is used alone when SEMANTIC_ENABLED=0, when semantic confidence is below 0.39 (A4-35, A4-36), or when the embedding service fails or times out (TC-42, TC-43); V2 hybrid merge is used for all confident in-domain queries.",
     )
 
     doc.add_heading("5.2 Q4(b) Check on Assignment 3 Decision and Risk Update", level=2)
     add_body_p(
         doc,
-        "Our new unseen test evidence supports and strengthens the Assignment 3 two-step hybrid decision. "
+        "The new test results support and strengthen the Assignment 3 two-step hybrid decision. "
         "Assignment 3 recommended releasing Keyword OR first and piloting the AI branch behind a feature flag because V1 pushed some good keyword matches down. "
-        "V2 resolves that exact failure mode on known-item queries (A4-11) without hurting conceptual discovery (A4-16, A4-33). "
-        "Accordingly, we update the risk 'AI results confidently wrong' in our Risk Register (A3 Table 19): likelihood reduced from Medium to Low-Medium for known-item/title queries due to V2's exact-title and lead-ratio guards, while remaining Medium for vocabulary-mismatch queries with domain synonyms (e.g., A4-09).",
+        "V2 fixes that failure mode on known-item queries (A4-11) without losing discovery on conceptual queries (A4-16, A4-33). "
+        "We update the risk 'AI results confidently wrong' in our Risk Register (A3 Table 19): likelihood is lowered from Medium to Low-Medium for known-item/title queries because of V2's exact-title and lead-ratio guards, while remaining Medium for conceptual queries with domain synonyms (such as A4-09).",
     )
 
     doc.add_heading("5.3 Q4(c) Limits of the Evidence", level=2)
     add_body_p(
         doc,
-        "A 36-case test set on 1,460 English library-science abstracts (CISI) demonstrates directional improvements on exact-title protection, known-item MRR, and fallback safety, "
-        "but it cannot establish statistical significance for small differences (+2.78 percentage points over V1), cannot measure performance on modern multilingual (Urdu/Arabic) or non-LIS collections, and uses SQLite FTS5 rather than a live Koha Zebra/Elasticsearch server. "
-        "Further test needed before real deployment: run a 100+ query blind evaluation judged by two university librarians on a live Koha Elasticsearch instance (including fuzzy matching and Urdu/transliterated queries) alongside a 50-concurrent-user load test.",
+        "A 36-case test set on 1,460 English library-science abstracts (CISI) shows clear gains on exact-title protection, known-item MRR, and fallback safety, "
+        "but it cannot prove statistical significance for small margins (+2.78 percentage points over V1), cannot measure performance on multilingual (Urdu/Arabic) or non-LIS collections, and uses SQLite FTS5 rather than a live Koha Zebra/Elasticsearch server. "
+        "Further test needed before real deployment: run a 100+ query blind evaluation judged by two university librarians on a live Koha Elasticsearch server (including fuzzy matching and Urdu/transliterated queries) together with a 50-concurrent-user load test.",
     )
 
     doc.add_heading("5.4 Q4(d) Testing AI Compared with Testing Traditional Code", level=2)
     add_body_p(
         doc,
-        "Traditional deterministic code (V0 FTS5 OR) has a binary, exact-match contract: if the query tokens appear in the index, the record is retrieved, and testing focuses on syntax and boundary inputs. "
-        "By contrast, AI retrieval produces continuous similarity scores whose failure modes depend on semantic proximity and threshold calibration rather than code bugs. "
-        "For example, on A4-36 ('how to bake sourdough bread'), traditional V0 simply returned 0 rows, whereas testing V1/V2 required verifying that the AI confidence gate (0.1515 < 0.39) actively suppressed irrelevant nearest-neighbor vectors from entering the patron's Top 5 results.",
+        "Traditional deterministic code (V0 FTS5 OR) has a binary, exact-match contract: if the query tokens exist in the index, the record is returned, and testing focuses on syntax and boundary cases. "
+        "AI retrieval produces continuous similarity scores whose failures depend on semantic proximity and threshold calibration rather than code crashes. "
+        "For example, on A4-36 ('how to bake sourdough bread'), traditional V0 simply returned 0 rows, whereas testing V1/V2 required checking that the AI confidence gate (0.1515 < 0.39) blocked irrelevant nearest-neighbor vectors from entering the patron's Top 5 results.",
     )
 
     # ================= 8. INDIVIDUAL CONTRIBUTIONS =================
@@ -668,11 +682,12 @@ def build_report() -> Path:
         r = p.add_run(prefix)
         r.font.name = "Times New Roman"
         r.font.size = Pt(10)
+        r.font.color.rgb = BLACK
         add_hyperlink(p, url, font_size=10.0)
 
     add_body_p(
         doc,
-        "AI Tool Declaration: Antigravity AI Assistant (Gemini Neon Medium) was used to draft merge_v2(), test scaffolding, evaluation scripts, and report formatting. "
+        "Antigravity AI Assistant (Gemini Neon Medium) was used to draft merge_v2(), test scaffolding, evaluation scripts, and report formatting. "
         "All generated code, test assertions, 36 CISI test cases, and measured CSV outputs were reviewed, executed locally, and verified by both group members.",
         indent=False,
         bold_prefix="Declaration of AI Tools: ",
