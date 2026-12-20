@@ -295,8 +295,8 @@ def generate_charts(summary: dict) -> None:
     ax.set_title("Pass Rate Across Unseen 36-Case Test Set (Run 1)")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0, 115)
-    ax.legend(loc="upper right", frameon=True)
+    ax.set_ylim(0, 128)
+    ax.legend(loc="upper center", ncol=3, fontsize=8.5, frameon=True)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     for bars in (b0, b1, b2):
         for bar in bars:
