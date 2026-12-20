@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 
 import docx
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -14,6 +15,64 @@ from docx.shared import Inches, Pt, RGBColor
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSIGN4_DIR = BASE_DIR.parent / "Assignments" / "Assignment-04"
 BLACK = RGBColor(0, 0, 0)
+
+
+def force_tnr_rpr(rPr) -> None:
+    """Strip Word theme font overrides and force Times New Roman + black color."""
+    rFonts = rPr.find(qn("w:rFonts"))
+    if rFonts is None:
+        rFonts = OxmlElement("w:rFonts")
+        rPr.insert(0, rFonts)
+    for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:cstheme", "w:eastAsiaTheme"):
+        if qn(attr) in rFonts.attrib:
+            del rFonts.attrib[qn(attr)]
+    rFonts.set(qn("w:ascii"), "Times New Roman")
+    rFonts.set(qn("w:hAnsi"), "Times New Roman")
+    rFonts.set(qn("w:cs"), "Times New Roman")
+    rFonts.set(qn("w:eastAsia"), "Times New Roman")
+
+
+def force_tnr_style(style, size_pt: float | None = None, bold: bool | None = None, italic: bool | None = None) -> None:
+    """Force a Word style to use Times New Roman and black text without theme overrides."""
+    style.font.name = "Times New Roman"
+    style.font.color.rgb = BLACK
+    if size_pt is not None:
+        style.font.size = Pt(size_pt)
+    if bold is not None:
+        style.font.bold = bold
+    if italic is not None:
+        style.font.italic = italic
+    rPr = style._element.get_or_add_rPr()
+    force_tnr_rpr(rPr)
+
+
+def add_heading_tnr(doc, text: str, level: int) -> docx.text.paragraph.Paragraph:
+    """Add a heading with explicit Times New Roman black formatting."""
+    sizes = {1: 16, 2: 14, 3: 12}
+    p = doc.add_heading("", level=level)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(text)
+    r.bold = True
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(sizes.get(level, 12))
+    r.font.color.rgb = BLACK
+    force_tnr_rpr(r._r.get_or_add_rPr())
+    return p
+
+
+def add_front_title(doc, text: str) -> docx.text.paragraph.Paragraph:
+    """Add a non-TOC bold 16 pt Times New Roman section title for TOC/LOF/LOT."""
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(6)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(text)
+    r.bold = True
+    r.font.name = "Times New Roman"
+    r.font.size = Pt(16)
+    r.font.color.rgb = BLACK
+    force_tnr_rpr(r._r.get_or_add_rPr())
+    return p
 
 
 def set_cell_margins(cell, top=60, bottom=60, left=100, right=100) -> None:
@@ -55,7 +114,7 @@ def add_hyperlink(paragraph, url: str, text: str | None = None, font_size: float
     run = OxmlElement("w:r")
     rPr = parse_xml(
         f'<w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-        f'<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
+        f'<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
         f'<w:color w:val="000000"/>'
         f'<w:u w:val="single"/>'
         f'<w:sz w:val="{int(font_size * 2)}"/>'
@@ -75,6 +134,7 @@ def add_field(paragraph, field_text: str) -> None:
     run = paragraph.add_run()
     run.font.name = "Times New Roman"
     run.font.color.rgb = BLACK
+    force_tnr_rpr(run._r.get_or_add_rPr())
     fldChar1 = parse_xml(r'<w:fldChar %s w:fldCharType="begin"/>' % nsdecls("w"))
     instrText = parse_xml(r'<w:instrText %s xml:space="preserve"> %s </w:instrText>' % (nsdecls("w"), field_text))
     fldChar2 = parse_xml(r'<w:fldChar %s w:fldCharType="separate"/>' % nsdecls("w"))
@@ -98,11 +158,13 @@ def add_body_p(doc, text: str = "", indent: bool = True, bold_prefix: str = "") 
         r0.font.name = "Times New Roman"
         r0.font.size = Pt(11)
         r0.font.color.rgb = BLACK
+        force_tnr_rpr(r0._r.get_or_add_rPr())
     if text:
         r = p.add_run(text)
         r.font.name = "Times New Roman"
         r.font.size = Pt(11)
         r.font.color.rgb = BLACK
+        force_tnr_rpr(r._r.get_or_add_rPr())
     return p
 
 
@@ -117,10 +179,12 @@ def add_bullet(doc, bold_prefix: str, text: str) -> None:
         r0.font.name = "Times New Roman"
         r0.font.size = Pt(11)
         r0.font.color.rgb = BLACK
+        force_tnr_rpr(r0._r.get_or_add_rPr())
     r = p.add_run(text)
     r.font.name = "Times New Roman"
     r.font.size = Pt(11)
     r.font.color.rgb = BLACK
+    force_tnr_rpr(r._r.get_or_add_rPr())
 
 
 def add_code_block(doc, code_text: str) -> None:
@@ -134,6 +198,7 @@ def add_code_block(doc, code_text: str) -> None:
     r.font.name = "Times New Roman"
     r.font.size = Pt(9.5)
     r.font.color.rgb = BLACK
+    force_tnr_rpr(r._r.get_or_add_rPr())
 
 
 def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths: list[float] | None = None, font_size: float = 9.5):
@@ -157,6 +222,7 @@ def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths:
         r.font.name = "Times New Roman"
         r.font.size = Pt(font_size)
         r.font.color.rgb = BLACK
+        force_tnr_rpr(r._r.get_or_add_rPr())
         if col_widths and idx < len(col_widths):
             cell.width = Inches(col_widths[idx])
 
@@ -175,6 +241,7 @@ def add_styled_table(doc, headers: list[str], rows: list[list[str]], col_widths:
             r.font.name = "Times New Roman"
             r.font.size = Pt(font_size)
             r.font.color.rgb = BLACK
+            force_tnr_rpr(r._r.get_or_add_rPr())
             if col_widths and c_idx < len(col_widths):
                 cell.width = Inches(col_widths[c_idx])
 
@@ -195,6 +262,7 @@ def add_caption(doc, style_name: str, text: str) -> None:
     r.font.name = "Times New Roman"
     r.font.size = Pt(10)
     r.font.color.rgb = BLACK
+    force_tnr_rpr(r._r.get_or_add_rPr())
 
 
 def build_report() -> Path:
@@ -203,6 +271,8 @@ def build_report() -> Path:
     pytest_raw = (BASE_DIR / "results" / "pytest_a4_run.txt").read_bytes()
     pytest_out = pytest_raw.decode("utf-16" if pytest_raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8", errors="replace")
     pytest_out = "".join(ch for ch in pytest_out if ch in ("\n", "\r", "\t") or ord(ch) >= 32)
+    pytest_out = pytest_out.replace("\r\n", "\n").replace("\r", "\n")
+    pytest_out = re.sub(r"\n{3,}", "\n\n", pytest_out).strip()
 
     doc = docx.Document()
 
@@ -215,28 +285,21 @@ def build_report() -> Path:
     sec.right_margin = Inches(1.0)
     sec.different_first_page_header_footer = True
 
-    normal = doc.styles["Normal"]
-    normal.font.name = "Times New Roman"
-    normal.font.size = Pt(11)
-    normal.font.color.rgb = BLACK
+    force_tnr_style(doc.styles["Normal"], size_pt=11)
+    force_tnr_style(doc.styles["List Bullet"], size_pt=11)
 
     for level, size in [(1, 16), (2, 14), (3, 12)]:
         st = doc.styles[f"Heading {level}"]
-        st.font.name = "Times New Roman"
-        st.font.size = Pt(size)
-        st.font.bold = True
-        st.font.color.rgb = BLACK
+        force_tnr_style(st, size_pt=size, bold=True)
         st.paragraph_format.space_before = Pt(10 if level == 1 else 7)
         st.paragraph_format.space_after = Pt(4)
 
     for cap_style in ("Figure Caption", "Table Caption"):
         if cap_style not in doc.styles:
             st = doc.styles.add_style(cap_style, docx.enum.style.WD_STYLE_TYPE.PARAGRAPH)
-            st.font.name = "Times New Roman"
-            st.font.size = Pt(10)
-            st.font.bold = True
-            st.font.italic = True
-            st.font.color.rgb = BLACK
+        else:
+            st = doc.styles[cap_style]
+        force_tnr_style(st, size_pt=10, bold=True, italic=True)
 
     hdr_p = sec.header.paragraphs[0]
     hdr_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -244,6 +307,7 @@ def build_report() -> Path:
     hr.font.name = "Times New Roman"
     hr.font.size = Pt(9.5)
     hr.font.color.rgb = BLACK
+    force_tnr_rpr(hr._r.get_or_add_rPr())
 
     ftr_p = sec.footer.paragraphs[0]
     ftr_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -251,6 +315,7 @@ def build_report() -> Path:
     fr1.font.name = "Times New Roman"
     fr1.font.size = Pt(9.5)
     fr1.font.color.rgb = BLACK
+    force_tnr_rpr(fr1._r.get_or_add_rPr())
     add_field(ftr_p, "PAGE")
 
     # ================= 1. COVER PAGE =================
@@ -269,6 +334,7 @@ def build_report() -> Path:
         r.font.name = "Times New Roman"
         r.font.size = Pt(sz)
         r.font.color.rgb = BLACK
+        force_tnr_rpr(r._r.get_or_add_rPr())
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -279,6 +345,7 @@ def build_report() -> Path:
     rt.font.name = "Times New Roman"
     rt.font.size = Pt(16)
     rt.font.color.rgb = BLACK
+    force_tnr_rpr(rt._r.get_or_add_rPr())
 
     add_styled_table(
         doc,
@@ -310,22 +377,24 @@ def build_report() -> Path:
     doc.add_page_break()
 
     # ================= 2. TABLE OF CONTENTS, LOF, LOT =================
-    doc.add_heading("Table of Contents", level=1)
+    add_front_title(doc, "Table of Contents")
     p_toc = doc.add_paragraph()
     add_field(p_toc, 'TOC \\o "1-3" \\h \\z \\u')
 
-    doc.add_heading("List of Figures", level=1)
+    doc.add_page_break()
+
+    add_front_title(doc, "List of Figures")
     p_lof = doc.add_paragraph()
     add_field(p_lof, 'TOC \\h \\z \\t "Figure Caption,1"')
 
-    doc.add_heading("List of Tables", level=1)
+    add_front_title(doc, "List of Tables")
     p_lot = doc.add_paragraph()
     add_field(p_lot, 'TOC \\h \\z \\t "Table Caption,1"')
 
     doc.add_page_break()
 
     # ================= 3. PROJECT RECAP =================
-    doc.add_heading("1. Project Recap (Assignments 1 to 3)", level=1)
+    add_heading_tnr(doc, "1. Project Recap (Assignments 1 to 3)", level=1)
     add_body_p(
         doc,
         "This report continues our work on the Online Public Access Catalogue (OPAC) search workflow of Koha, an open-source Integrated Library System (ILS). "
@@ -340,9 +409,9 @@ def build_report() -> Path:
     )
 
     # ================= 4. QUESTION 1 =================
-    doc.add_heading("2. Question 1: Traceability and Evaluation Plan", level=1)
+    add_heading_tnr(doc, "2. Question 1: Traceability and Evaluation Plan", level=1)
 
-    doc.add_heading("2.1 Q1(a) Traceability and Module Selection", level=2)
+    add_heading_tnr(doc, "2.1 Q1(a) Traceability and Module Selection", level=2)
     add_body_p(
         doc,
         "Table 1 links each AI module in our Koha Semantic Search system to its requirement ID, Assignment 1 limitation and technique, Assignment 2 entity and screen, Assignment 3 test results, and traditional baseline. "
@@ -390,7 +459,7 @@ def build_report() -> Path:
         font_size=8.5,
     )
 
-    doc.add_heading("2.2 Q1(b) New Unseen Test Set (36 Cases)", level=2)
+    add_heading_tnr(doc, "2.2 Q1(b) New Unseen Test Set (36 Cases)", level=2)
     add_body_p(
         doc,
         "To avoid reusing Assignment 3's CISI.QRY queries, we wrote 36 new test cases (A4-01 to A4-36, saved in data/test_set_a4.json) against the 1,460-record CISI catalogue (data/koha_cisi.db) and checked that none of them appear in CISI.QRY. "
@@ -409,7 +478,7 @@ def build_report() -> Path:
         font_size=9.0,
     )
 
-    doc.add_heading("2.3 Q1(c) Pass Rule and Acceptance Criteria (Set Before Runs)", level=2)
+    add_heading_tnr(doc, "2.3 Q1(c) Pass Rule and Acceptance Criteria (Set Before Runs)", level=2)
     add_body_p(
         doc,
         "Before running V0, V1, or V2, we set the following pass rule and minimum acceptance criteria:",
@@ -420,15 +489,22 @@ def build_report() -> Path:
     add_bullet(doc, "Response Time Criterion (Median <= 100 ms, Slowest <= 1,500 ms): ", "Keeps Assignment 1 NFR-01 (<= 1.5 s) so OPAC search stays fast on local CPU.")
 
     # ================= 5. QUESTION 2 =================
-    doc.add_heading("3. Question 2: Improve and Retest One AI Module", level=1)
+    add_heading_tnr(doc, "3. Question 2: Improve and Retest One AI Module", level=1)
 
-    doc.add_heading("3.1 Q2(a) Improvement with Tool-Generated Code", level=2)
+    add_heading_tnr(doc, "3.1 Q2(a) Improvement with Tool-Generated Code", level=2)
     add_body_p(
         doc,
-        "Targeted Weakness: Assignment 3 Error Analysis (Table 16, 'Good keyword match pushed down') and Risk Register (Table 19, 'AI results confidently wrong: 33 queries worse than keyword OR') showed that V1's linear 50/50 merge (rules.merge) divided semantic scores by max_sem (inflating weak semantic lists to 1.0) and ignored exact title matches or strong BM25 leads. "
-        "Tool Used: Antigravity AI Coding Assistant (Gemini Neon Medium), prompted on 20 December 2026.",
+        "Assignment 3 Error Analysis (Table 16, 'Good keyword match pushed down') and Risk Register (Table 19, 'AI results confidently wrong: 33 queries worse than keyword OR') showed that V1's linear 50/50 merge (rules.merge) divided semantic scores by max_sem (inflating weak semantic lists to 1.0) and ignored exact title matches or strong BM25 leads.",
+        indent=False,
+        bold_prefix="Targeted Weakness: ",
     )
-    add_body_p(doc, "Exact Prompt Given to Tool:", indent=False, bold_prefix="")
+    add_body_p(
+        doc,
+        "Antigravity AI Coding Assistant (Gemini Neon Medium), prompted on 20 December 2026.",
+        indent=False,
+        bold_prefix="Tool and Version Used: ",
+    )
+    add_body_p(doc, "", indent=False, bold_prefix="Exact Prompt Given to Tool:")
     add_code_block(
         doc,
         "Update koha_ai/rules.py and koha_ai/orchestrator.py to add merge_v2() implementing Title-Protected & "
@@ -437,7 +513,7 @@ def build_report() -> Path:
         "weight to <= 0.20 when lead_ratio >= 1.35, (3) use raw cosine similarity instead of dividing by max_sem, and "
         "(4) validate query is str and lead_ratio_threshold > 1.0. Keep V1 merge() intact for regression and comparison.",
     )
-    add_body_p(doc, "Review of Tool Output:", indent=False, bold_prefix="")
+    add_body_p(doc, "", indent=False, bold_prefix="Review of Tool Output:")
     add_caption(doc, "Table Caption", "Table 3. Review of tool-generated V2 code changes (accepted, edited, rejected).")
     add_styled_table(
         doc,
@@ -452,7 +528,7 @@ def build_report() -> Path:
         font_size=9.0,
     )
 
-    doc.add_heading("3.2 Q2(b) Regression Test (Assignment 3 Suite TC-01 to TC-39)", level=2)
+    add_heading_tnr(doc, "3.2 Q2(b) Regression Test (Assignment 3 Suite TC-01 to TC-39)", level=2)
     add_body_p(
         doc,
         "We reran the full 39-test Assignment 3 suite (tests/test_a3_suite.py) on V2. "
@@ -475,7 +551,7 @@ def build_report() -> Path:
         font_size=8.5,
     )
 
-    doc.add_heading("3.3 Q2(c) New Tests for V2 (TC-40 to TC-45)", level=2)
+    add_heading_tnr(doc, "3.3 Q2(c) New Tests for V2 (TC-40 to TC-45)", level=2)
     add_body_p(
         doc,
         "We wrote and ran 6 new tests (TC-40 to TC-45 in tests/test_a4_new.py) covering boundary values, invalid inputs, malformed AI output, timeout fallback, exact-title protection, and lead-ratio guarding. "
@@ -498,13 +574,13 @@ def build_report() -> Path:
     )
 
     # ================= 6. QUESTION 3 =================
-    doc.add_heading("4. Question 3: Comparison Against the Baseline", level=1)
+    add_heading_tnr(doc, "4. Question 3: Comparison Against the Baseline", level=1)
 
     v0 = summary["versions"]["V0"]
     v1 = summary["versions"]["V1"]
     v2 = summary["versions"]["V2"]
 
-    doc.add_heading("4.1 Q3(a) Measured Results and Worked Calculations", level=2)
+    add_heading_tnr(doc, "4.1 Q3(a) Measured Results and Worked Calculations", level=2)
     add_body_p(
         doc,
         "V0, V1, and V2 were run on the same 36 unseen test cases in data/test_set_a4.json against the 1,460-record CISI SQLite FTS5 + ONNX database, with V1 and V2 run three times each under the same settings. All per-run rows are saved in results_a4.csv.",
@@ -515,35 +591,49 @@ def build_report() -> Path:
         ["Measure", "V0 Traditional", "V1 AI (A3)", "V2 AI (A4)"],
         [
             [
-                "Pass rate, all cases (Run 1, 2, 3)",
-                f"{v0['runs']['1']['passed']}/36 ({v0['runs']['1']['pct']}%)",
-                f"Run 1, 2, 3: {v1['runs']['1']['passed']}/36 ({v1['runs']['1']['pct']}%)",
-                f"Run 1, 2, 3: {v2['runs']['1']['passed']}/36 ({v2['runs']['1']['pct']}%)",
+                "Pass rate, all cases",
+                f"Run 1: {v0['runs']['1']['passed']}/36 ({v0['runs']['1']['pct']}%)",
+                f"Run 1: {v1['runs']['1']['passed']}/36 ({v1['runs']['1']['pct']}%)\n"
+                f"Run 2: {v1['runs']['2']['passed']}/36 ({v1['runs']['2']['pct']}%)\n"
+                f"Run 3: {v1['runs']['3']['passed']}/36 ({v1['runs']['3']['pct']}%)",
+                f"Run 1: {v2['runs']['1']['passed']}/36 ({v2['runs']['1']['pct']}%)\n"
+                f"Run 2: {v2['runs']['2']['passed']}/36 ({v2['runs']['2']['pct']}%)\n"
+                f"Run 3: {v2['runs']['3']['passed']}/36 ({v2['runs']['3']['pct']}%)",
             ],
             [
-                "Pass rate: Common / Rare / Difficult",
-                f"{v0['by_category_run1']['common']['passed']}/18 ({v0['by_category_run1']['common']['pct']}%) / "
-                f"{v0['by_category_run1']['rare']['passed']}/12 ({v0['by_category_run1']['rare']['pct']}%) / "
-                f"{v0['by_category_run1']['difficult']['passed']}/6 ({v0['by_category_run1']['difficult']['pct']}%)",
-                f"{v1['by_category_run1']['common']['passed']}/18 ({v1['by_category_run1']['common']['pct']}%) / "
-                f"{v1['by_category_run1']['rare']['passed']}/12 ({v1['by_category_run1']['rare']['pct']}%) / "
-                f"{v1['by_category_run1']['difficult']['passed']}/6 ({v1['by_category_run1']['difficult']['pct']}%)",
-                f"{v2['by_category_run1']['common']['passed']}/18 ({v2['by_category_run1']['common']['pct']}%) / "
-                f"{v2['by_category_run1']['rare']['passed']}/12 ({v2['by_category_run1']['rare']['pct']}%) / "
-                f"{v2['by_category_run1']['difficult']['passed']}/6 ({v2['by_category_run1']['difficult']['pct']}%)",
+                "Pass rate by category (Run 1)",
+                f"Common: {v0['by_category_run1']['common']['passed']}/18 ({v0['by_category_run1']['common']['pct']}%)\n"
+                f"Rare: {v0['by_category_run1']['rare']['passed']}/12 ({v0['by_category_run1']['rare']['pct']}%)\n"
+                f"Difficult: {v0['by_category_run1']['difficult']['passed']}/6 ({v0['by_category_run1']['difficult']['pct']}%)",
+                f"Common: {v1['by_category_run1']['common']['passed']}/18 ({v1['by_category_run1']['common']['pct']}%)\n"
+                f"Rare: {v1['by_category_run1']['rare']['passed']}/12 ({v1['by_category_run1']['rare']['pct']}%)\n"
+                f"Difficult: {v1['by_category_run1']['difficult']['passed']}/6 ({v1['by_category_run1']['difficult']['pct']}%)",
+                f"Common: {v2['by_category_run1']['common']['passed']}/18 ({v2['by_category_run1']['common']['pct']}%)\n"
+                f"Rare: {v2['by_category_run1']['rare']['passed']}/12 ({v2['by_category_run1']['rare']['pct']}%)\n"
+                f"Difficult: {v2['by_category_run1']['difficult']['passed']}/6 ({v2['by_category_run1']['difficult']['pct']}%)",
             ],
             ["Precision@5 (35 on-topic cases)", f"{v0['precision_at_5_ontopic']:.4f}", f"{v1['precision_at_5_ontopic']:.4f}", f"{v2['precision_at_5_ontopic']:.4f}"],
             ["MRR@5 (35 on-topic cases)", f"{v0['mrr_at_5_ontopic']:.4f}", f"{v1['mrr_at_5_ontopic']:.4f}", f"{v2['mrr_at_5_ontopic']:.4f}"],
             ["Consistency (same result in 3 runs)", "Fixed deterministic rules", v1["consistency_3_runs"], v2["consistency_3_runs"]],
-            ["Cases where fallback / low-conf used", "Not applicable", f"{v1['fallback_count_run1']} (A4-31, A4-35, A4-36)", f"{v2['fallback_count_run1']} (A4-31, A4-35, A4-36)"],
-            ["Median / Slowest response time", f"{v0['median_ms_run1']} ms / {v0['max_ms_run1']} ms", f"{v1['median_ms_run1']} ms / {v1['max_ms_run1']} ms", f"{v2['median_ms_run1']} ms / {v2['max_ms_run1']} ms"],
-            ["Cost per 1,000 requests (estimate)", "$0.00 (local SQLite FTS5)", "$0.00 API ($0.0005 CPU est.)", "$0.00 API ($0.0006 CPU est.)"],
+            [
+                "Cases where fallback / low-conf used",
+                "Not applicable",
+                f"{v1['fallback_count_run1']} cases\n(A4-31, A4-35, A4-36)",
+                f"{v2['fallback_count_run1']} cases\n(A4-31, A4-35, A4-36)",
+            ],
+            [
+                "Response time (Run 1)",
+                f"Median: {v0['median_ms_run1']} ms\nSlowest: {v0['max_ms_run1']} ms",
+                f"Median: {v1['median_ms_run1']} ms\nSlowest: {v1['max_ms_run1']} ms",
+                f"Median: {v2['median_ms_run1']} ms\nSlowest: {v2['max_ms_run1']} ms",
+            ],
+            ["Cost per 1,000 requests (estimate)", "$0.00 (local SQLite FTS5)", "$0.00 API\n($0.0005 CPU est.)", "$0.00 API\n($0.0006 CPU est.)"],
         ],
         col_widths=[1.85, 1.5, 1.55, 1.6],
         font_size=8.8,
     )
 
-    add_body_p(doc, "Worked Calculations (from results_a4.csv, Run 1):", indent=False, bold_prefix="")
+    add_body_p(doc, "", indent=False, bold_prefix="Worked Calculations (from results_a4.csv, Run 1):")
     add_bullet(doc, "Overall Pass Rate (V2): ", "30 passed / 36 total = 0.83333 -> 83.33%.")
     add_bullet(doc, "Precision@5 (V2, 35 on-topic cases): ", "Sum of per-query P@5 = 5.8000 / 35 = 0.1657 (note: because 29 of 35 on-topic cases have 1 relevant record in CISI, the maximum possible P@5 on single-answer queries is 0.2000).")
     add_bullet(doc, "MRR@5 (V2 vs V1): ", "Sum of reciprocal ranks over 35 on-topic cases = 27.750 / 35 = 0.7929 (up from 25.417 / 35 = 0.7262 in V1 and 24.033 / 35 = 0.6867 in V0).")
@@ -563,20 +653,32 @@ def build_report() -> Path:
         p_img.add_run().add_picture(str(BASE_DIR / "results" / "charts" / fname), width=Inches(5.4))
         add_caption(doc, "Figure Caption", cap)
 
-    doc.add_heading("4.2 Q3(b) Case-by-Case Comparison (2x2 Tables)", level=2)
+    add_heading_tnr(doc, "4.2 Q3(b) Case-by-Case Comparison (2x2 Tables)", level=2)
     c_v0 = summary["comparisons"]["V2_vs_V0"]
     c_v1 = summary["comparisons"]["V2_vs_V1"]
 
-    add_caption(doc, "Table Caption", "Table 7. Case-by-case 2x2 outcomes: V2 vs V0 (left) and V2 vs V1 (right).")
+    add_caption(doc, "Table Caption", "Table 7. Case-by-case comparison: V2 (A4) against V0 (Traditional).")
     add_styled_table(
         doc,
-        ["V2 vs V0", "V0 Passed", "V0 Failed", "V2 vs V1", "V1 Passed", "V1 Failed"],
+        ["", "V0 Passed", "V0 Failed"],
         [
-            ["V2 Passed", f"{c_v0['V2_pass_base_pass']} cases", f"{c_v0['V2_pass_base_fail']} cases (A4-16, A4-33)", "V2 Passed", f"{c_v1['V2_pass_base_pass']} cases", f"{c_v1['V2_pass_base_fail']} case (A4-11)"],
-            ["V2 Failed", f"{c_v0['V2_fail_base_pass']} cases", f"{c_v0['V2_fail_base_fail']} cases", "V2 Failed", f"{c_v1['V2_fail_base_pass']} cases", f"{c_v1['V2_fail_base_fail']} cases"],
+            ["V2 Passed", f"{c_v0['V2_pass_base_pass']} cases", f"{c_v0['V2_pass_base_fail']} cases (A4-16, A4-33)"],
+            ["V2 Failed", f"{c_v0['V2_fail_base_pass']} cases", f"{c_v0['V2_fail_base_fail']} cases"],
         ],
-        col_widths=[1.0, 1.0, 1.25, 1.0, 1.0, 1.25],
-        font_size=9.0,
+        col_widths=[1.5, 2.0, 2.5],
+        font_size=9.5,
+    )
+
+    add_caption(doc, "Table Caption", "Table 8. Case-by-case comparison: V2 (A4) against V1 (A3 AI).")
+    add_styled_table(
+        doc,
+        ["", "V1 Passed", "V1 Failed"],
+        [
+            ["V2 Passed", f"{c_v1['V2_pass_base_pass']} cases", f"{c_v1['V2_pass_base_fail']} case (A4-11)"],
+            ["V2 Failed", f"{c_v1['V2_fail_base_pass']} cases", f"{c_v1['V2_fail_base_fail']} cases"],
+        ],
+        col_widths=[1.5, 2.0, 2.5],
+        font_size=9.5,
     )
 
     p_img4 = doc.add_paragraph()
@@ -591,13 +693,13 @@ def build_report() -> Path:
         "V2 fixed the exact-title demotion bug seen in V1 (A4-11) while keeping all gains on conceptual and negation queries (A4-16, A4-33).",
     )
 
-    doc.add_heading("4.3 Q3(c) Cause Analysis of Six Key Cases", level=2)
+    add_heading_tnr(doc, "4.3 Q3(c) Cause Analysis of Six Key Cases", level=2)
     add_body_p(
         doc,
         "Because the 'V0 Passed & V2 Failed' group has 0 cases in our run, we follow the assignment rule and examine: "
         "2 cases where V2 Passed & V0 Failed (A4-16, A4-33), 1 case where V2 Passed & V1 Failed (A4-11), and 3 cases where Both Failed (A4-31, A4-02, A4-09).",
     )
-    add_caption(doc, "Table Caption", "Table 8. Root-cause analysis of six representative cases from Run 1.")
+    add_caption(doc, "Table Caption", "Table 9. Root-cause analysis of six representative cases from Run 1.")
     add_styled_table(
         doc,
         ["Test Case", "V0", "V1", "V2", "Cause and Evidence (from CSV & Code)", "Could It Be Fixed? How?"],
@@ -614,19 +716,26 @@ def build_report() -> Path:
     )
 
     # ================= 7. QUESTION 4 =================
-    doc.add_heading("5. Question 4: Evaluation and Adoption Decision", level=1)
+    add_heading_tnr(doc, "5. Question 4: Evaluation and Adoption Decision", level=1)
 
-    doc.add_heading("5.1 Q4(a) Adoption Decision", level=2)
+    add_heading_tnr(doc, "5.1 Q4(a) Adoption Decision", level=2)
     add_body_p(
         doc,
-        "Decision: Use a Hybrid Approach (adopt V2 behind the SEMANTIC_ENABLED feature flag, with Keyword OR as the fallback). "
-        "Three measured figures from Question 3 support this choice: (1) V2 reached an 83.33% overall pass rate (30/36), beating both V0 (77.78%, 28/36) and V1 (80.56%, 29/36) with zero regressions; "
-        "(2) V2 raised MRR@5 from 0.6867 (V0) and 0.7262 (V1) to 0.7929 by restoring exact-title and dominant keyword matches (such as A4-11) to Rank 1; and "
-        "(3) V2 ran in 24.61 ms median and 50.38 ms maximum latency, well below the 1,500 ms NFR-01 limit, with 100% consistency (36/36) across three runs. "
-        "Under this policy, Keyword OR (V0) is used alone when SEMANTIC_ENABLED=0, when semantic confidence is below 0.39 (A4-35, A4-36), or when the embedding service fails or times out (TC-42, TC-43); V2 hybrid merge is used for all confident in-domain queries.",
+        "Use a Hybrid Approach (adopt V2 behind the SEMANTIC_ENABLED feature flag, with Keyword OR as the fallback). Three measured figures from Question 3 support this choice:",
+        indent=False,
+        bold_prefix="Decision: ",
+    )
+    add_bullet(doc, "Pass Rate: ", "V2 reached 83.33% overall pass rate (30/36), beating both V0 (77.78%, 28/36) and V1 (80.56%, 29/36) with zero regressions.")
+    add_bullet(doc, "Ranking Quality: ", "V2 raised MRR@5 from 0.6867 (V0) and 0.7262 (V1) to 0.7929 by restoring exact-title and dominant keyword matches (such as A4-11) to Rank 1.")
+    add_bullet(doc, "Speed and Consistency: ", "V2 ran in 24.61 ms median and 50.38 ms maximum latency, well below the 1,500 ms NFR-01 limit, with 100% consistency (36/36) across three runs.")
+    add_body_p(
+        doc,
+        "Keyword OR (V0) is used alone when SEMANTIC_ENABLED=0, when semantic confidence is below 0.39 (A4-35, A4-36), or when the embedding service fails or times out (TC-42, TC-43). V2 hybrid merge is used for all confident in-domain queries.",
+        indent=False,
+        bold_prefix="Hybrid Routing Rule: ",
     )
 
-    doc.add_heading("5.2 Q4(b) Check on Assignment 3 Decision and Risk Update", level=2)
+    add_heading_tnr(doc, "5.2 Q4(b) Check on Assignment 3 Decision and Risk Update", level=2)
     add_body_p(
         doc,
         "The new test results support and strengthen the Assignment 3 two-step hybrid decision. "
@@ -635,7 +744,7 @@ def build_report() -> Path:
         "We update the risk 'AI results confidently wrong' in our Risk Register (A3 Table 19): likelihood is lowered from Medium to Low-Medium for known-item/title queries because of V2's exact-title and lead-ratio guards, while remaining Medium for conceptual queries with domain synonyms (such as A4-09).",
     )
 
-    doc.add_heading("5.3 Q4(c) Limits of the Evidence", level=2)
+    add_heading_tnr(doc, "5.3 Q4(c) Limits of the Evidence", level=2)
     add_body_p(
         doc,
         "A 36-case test set on 1,460 English library-science abstracts (CISI) shows clear gains on exact-title protection, known-item MRR, and fallback safety, "
@@ -643,7 +752,7 @@ def build_report() -> Path:
         "Further test needed before real deployment: run a 100+ query blind evaluation judged by two university librarians on a live Koha Elasticsearch server (including fuzzy matching and Urdu/transliterated queries) together with a 50-concurrent-user load test.",
     )
 
-    doc.add_heading("5.4 Q4(d) Testing AI Compared with Testing Traditional Code", level=2)
+    add_heading_tnr(doc, "5.4 Q4(d) Testing AI Compared with Testing Traditional Code", level=2)
     add_body_p(
         doc,
         "Traditional deterministic code (V0 FTS5 OR) has a binary, exact-match contract: if the query tokens exist in the index, the record is returned, and testing focuses on syntax and boundary cases. "
@@ -652,8 +761,8 @@ def build_report() -> Path:
     )
 
     # ================= 8. INDIVIDUAL CONTRIBUTIONS =================
-    doc.add_heading("6. Individual Contribution Statements", level=1)
-    add_caption(doc, "Table Caption", "Table 9. Individual contributions of Group 11 members.")
+    add_heading_tnr(doc, "6. Individual Contribution Statements", level=1)
+    add_caption(doc, "Table Caption", "Table 10. Individual contributions of Group 11 members.")
     add_styled_table(
         doc,
         ["Member", "Registration No.", "Contribution", "Verification"],
@@ -666,7 +775,7 @@ def build_report() -> Path:
     )
 
     # ================= 9. REFERENCES & AI DECLARATION =================
-    doc.add_heading("7. References and Declaration of AI Tools", level=1)
+    add_heading_tnr(doc, "7. References and Declaration of AI Tools", level=1)
     refs = [
         ("[1] Koha Community, 'Searching - Koha Manual.' ", "https://koha-community.org/manual/latest/en/html/searching.html"),
         ("[2] N. Reimers and I. Gurevych, 'Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,' EMNLP-IJCNLP, 2019. ", "https://doi.org/10.18653/v1/D19-1410"),
@@ -683,6 +792,7 @@ def build_report() -> Path:
         r.font.name = "Times New Roman"
         r.font.size = Pt(10)
         r.font.color.rgb = BLACK
+        force_tnr_rpr(r._r.get_or_add_rPr())
         add_hyperlink(p, url, font_size=10.0)
 
     add_body_p(
@@ -695,16 +805,16 @@ def build_report() -> Path:
 
     # ================= 10. APPENDICES =================
     doc.add_page_break()
-    doc.add_heading("Appendix A. V2 Code Listing (koha_ai/rules.py)", level=1)
+    add_heading_tnr(doc, "Appendix A. V2 Code Listing (koha_ai/rules.py)", level=1)
     rules_src = (BASE_DIR / "koha_ai" / "rules.py").read_text(encoding="utf-8")
     idx_v2 = rules_src.index("def normalize_title")
     add_code_block(doc, rules_src[idx_v2:])
 
-    doc.add_heading("Appendix B. Full Pytest Output (TC-01 to TC-45)", level=1)
-    add_code_block(doc, pytest_out.strip())
+    add_heading_tnr(doc, "Appendix B. Full Pytest Output (TC-01 to TC-45)", level=1)
+    add_code_block(doc, pytest_out)
 
-    doc.add_heading("Appendix C. Complete 36-Case New Test Set (test_set_a4.json)", level=1)
-    add_caption(doc, "Table Caption", "Table 10. All 36 unseen Assignment 4 test cases with verified ground truth.")
+    add_heading_tnr(doc, "Appendix C. Complete 36-Case New Test Set (test_set_a4.json)", level=1)
+    add_caption(doc, "Table Caption", "Table 11. All 36 unseen Assignment 4 test cases with verified ground truth.")
     tc_rows = [
         [tc["id"], tc["category"], tc["subtype"], tc["query"], ", ".join(str(x) for x in tc["relevant_ids"]) or "None (off-topic)"]
         for tc in test_cases
